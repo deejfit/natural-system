@@ -117,7 +117,7 @@ footer .brand { color: var(--text); }
   .control { margin-top: 14px; }
   .about { gap: 17px; }
 }
-@media (max-width: 495px) { nav a:last-child { display: none; } }
+@media (max-width: 495px) { nav a[href="#sun"], nav a[href="#standard"] { display: none; } }
 @media (max-width: 345px) { nav { gap: 8px; } header .brand { font-size: .8rem; gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
