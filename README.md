@@ -20,6 +20,16 @@ Natural System is an independent, nonprofit project developing an open standard 
 
 A cycle has 1,000 Ticks. A Tick has 1,000 Pulses. A reading such as `490,137` means 490 Ticks and 137 Pulses.
 
+## Natural System on macOS
+
+The menu bar puts solar time, Earth Local, and Earth Universal beside the regular system clock.
+
+![macOS menu bar showing solar time 08:33, Earth Local 356, Earth Universal 499, and civil time 09:08](docs/images/macos-menubar.png)
+
+The desktop widgets show Earth, Moon, and Sun in two views, Universal above and Local below. The Local Earth widget also shows solar time in hours and minutes.
+
+![Two macOS widgets showing Universal and Local readings for Earth, Moon, and Sun](docs/images/macos-widgets.png)
+
 ## For developers and AI systems
 
 Use [the draft specification](docs/SPEC.md) for concepts, units and worked examples. The [English paper](docs/Reinventing-Time-EN.md) records how the project began. The [live browser implementation](website/index.html) illustrates the current Earth formulas and interactions. The site also serves [llms.txt](website/llms.txt) as an index for automated readers.
