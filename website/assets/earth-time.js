@@ -54,20 +54,9 @@
     };
   }
 
-  // Match ReTime's millisecond search for the Sun's longitude crossing zero.
-  function findMarchEquinox2027() {
-    let low = Date.UTC(2027, 2, 20, 18);
-    let high = Date.UTC(2027, 2, 20, 23);
-    while (high - low > 1) {
-      const middle = low + Math.floor((high - low) / 2);
-      const sun = solarFrame(new Date(middle));
-      if (signedAngle(sun.apparentLongitude) < 0) low = middle;
-      else high = middle;
-    }
-    return high;
-  }
-
-  const equinox = findMarchEquinox2027();
+  // Fixed March 2026 origin agreed for Natural System.
+  // Keep this instant stable across implementations; do not re-solve it per model.
+  const equinox = Date.UTC(2026, 2, 20, 14, 46, 0);
   const reference = solarFrame(new Date(equinox));
   const universalMeridian = signedAngle(180 - reference.sidereal + reference.rightAscension);
 

@@ -20,7 +20,7 @@ pulse_index = floor(ticks × 1000)
 
 Use a nonnegative modulo. The civil comparison on the site uses the visitor’s device timezone, including its current UTC offset. The Local solar reading follows the selected city or longitude.
 
-Earth Universal uses the same calculation at the provisional reference meridian shared with ReTime. The model predicts the **March 2027 equinox** at `2027-03-20T20:23:31.030Z` and places apparent solar midnight at approximately `55.977699° E` at that instant. The prediction is a property of the model. The March 2026 start of the Season count is a separate reference.
+Earth Universal uses the fixed **March 2026 origin**, `2026-03-20T14:46:00.000Z`. At that instant it reads `000,000`. The apparent solar model places the reference meridian at approximately `140.356581° E`, where apparent solar midnight occurs at the origin. Implementations must use this same fixed instant and solar model, rather than independently predicting a different equinox instant. The Season count also starts in March 2026. A 2027 Universal origin is superseded and must not be used.
 
 ## Moon Universal
 

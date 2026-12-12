@@ -85,11 +85,11 @@ I wanted the Local or Universal selection to carry over when you switch from Ear
 
 Universal raised a simple question. Where does the system begin?
 
-I chose the March 2027 equinox as the origin of Earth Universal. At that moment, Universal is at `000`. The meridian experiencing apparent solar midnight at that instant becomes the prime meridian of the geographic system.
+I chose March 2026 as the origin of Earth Universal, with the shared reference instant fixed at `2026-03-20T14:46:00Z`. At that moment, Universal is at `000`. The meridian experiencing apparent solar midnight at that instant becomes the prime meridian of the geographic system.
 
 I cared about that connection. The origins of time and geographic position within NS belong together. When you’re designing a system from scratch, its parts can grow out of the same idea.
 
-I had already worked out an initial way to number the individual cycles. I chose the March 2026 equinox for Orbit 0 and the nearest new moon for Moon 0. How those counts line up with the 2027 Universal origin still needs to be worked out.
+I had already worked out an initial way to number the individual cycles. I chose the March 2026 equinox for Orbit 0 and the nearest new moon for Moon 0. The Earth Universal origin is also in March 2026. The complete notation for combining the independent cycle counts remains an open design question.
 
 That’s how the project grew. A choice that made sense at one stage later became part of something bigger. I could then revisit how those pieces fit together.
 
