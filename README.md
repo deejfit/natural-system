@@ -7,7 +7,7 @@ Natural System is an independent, nonprofit project developing an open standard 
 | | |
 |---|---|
 | English site | [naturalsystem.org](https://naturalsystem.org) |
-| Nederlandse site | [natuurlijkestelstel.nl](https://natuurlijkestelstel.nl) |
+| Nederlandse site | [natuurlijkestelsel.nl](https://natuurlijkestelsel.nl) |
 | Design paper | [David Jupijn Reinvented Time](docs/Reinventing-Time-EN.md) |
 | Draft specification | [Natural System draft](docs/SPEC.md) |
 

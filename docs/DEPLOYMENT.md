@@ -10,7 +10,7 @@ The repository includes a static Nginx image and needs no application secrets. I
 | Base directory | `/` |
 | Dockerfile location | `/Dockerfile` |
 | Port | `80` |
-| Domains | `https://naturalsystem.org,https://natuurlijkestelstel.nl` |
+| Domains | `https://naturalsystem.org,https://natuurlijkestelsel.nl` |
 | Health check | HTTP `GET /healthz` on port 80 |
 
 The English domain serves English at the root. The Dutch domain serves Dutch at the root. The same Dutch page is available at `/nl/`. Both serve the paper, the draft specification and the site assets.
