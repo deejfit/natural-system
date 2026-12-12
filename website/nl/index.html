@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1017">
+<meta name="description" content="Verken aarde, maan, zon en seizoen met Natural System, een onafhankelijke open standaard in ontwikkeling.">
+<link rel="canonical" href="https://natuurlijkestelstel.nl/">
+<link rel="alternate" hreflang="en" href="https://naturalsystem.org/">
+<link rel="alternate" hreflang="nl" href="https://natuurlijkestelstel.nl/">
+<title>Natural System — Tijd in beweging</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0a1017;
+  --text: #f3f5f8;
+  --muted: #aab8ca;
+  --accent: #c5dfff;
+  --rule: #a2b9d338;
+  --display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --sans: system-ui, -apple-system, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body { margin: 0; color: var(--text); background: var(--bg); font: 16px/1.6 var(--sans); }
+a { color: inherit; text-underline-offset: .26em; }
+button, input { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.wrap { width: min(1240px, calc(100% - 104px)); margin-inline: auto; }
+header, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header { min-height: 76px; }
+.brand { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-size: .91rem; font-weight: 650; white-space: nowrap; }
+.mark { width: 21px; aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; display: grid; place-items: center; color: #b7d5ff; }
+.mark::after { content: ""; width: 5px; aspect-ratio: 1; border-radius: 50%; background: currentColor; }
+nav { display: flex; gap: clamp(12px, 3vw, 35px); }
+nav a { font-size: .85rem; color: var(--muted); text-decoration: none; }
+nav a:hover { color: white; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 400; line-height: .96; letter-spacing: -.065em; }
+h1 { font-size: clamp(5rem, 11vw, 10.1rem); line-height: .82; }
+h1 em { font-weight: 400; color: #b8d5ff; }
+h2 { font-size: clamp(3.2rem, 6.8vw, 7.3rem); }
+p { color: var(--muted); }
+.chapter { border-top: 1px solid var(--rule); padding-block: clamp(54px, 8vw, 108px); display: grid; grid-template-columns: minmax(0, .76fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 7vw, 112px); }
+.hero { min-height: min(740px, 83svh); padding-block: 34px 62px; }
+#moon { --accent: #f0dcc1; grid-template-columns: minmax(0, 1fr) minmax(0, .76fr); }
+#moon .visual { order: -1; }
+#sun { --accent: #ffe0ad; }
+.copy { min-width: 0; }
+.copy p { max-width: 34rem; margin-top: 20px; }
+.hero .copy p { margin-top: 30px; max-width: 26rem; font-size: 1.06rem; }
+.kicker, .scene-label { font: .72rem/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.kicker { color: var(--accent); display: block; margin-bottom: 17px; }
+.visual { position: relative; isolation: isolate; overflow: hidden; min-width: 0; aspect-ratio: 1.005; border-radius: clamp(15px, 2.8vw, 31px); border: 1px solid var(--rule); user-select: none; touch-action: pan-y; cursor: grab; }
+.visual.dragging { cursor: grabbing; }
+.earth-visual { background: radial-gradient(circle at 50% 50%, #182e50, #111b2b 59%, #0c131d); }
+.moon-visual { background: radial-gradient(circle at 50% 50%, #322d2b, #1a1b22 59%, #10141c); }
+.sun-visual { background: radial-gradient(circle at 50% 50%, #352a23, #1a1a22 59%, #10141c); }
+.visual::before { content: ""; position: absolute; z-index: -1; inset: 18%; border-radius: 50%; border: 1px solid #afc8e027; }
+.earth-visual:not([data-ready])::before { inset: 17%; border: 0; background: radial-gradient(circle at 41% 39%, #6d9dcc, #35628b 34%, #182b44 65%, #101726 82%); box-shadow: inset 0 0 25px #83b9fc67, 0 0 40px #83b9fc50; }
+.visual::after { content: ""; pointer-events: none; position: absolute; inset: 0; box-shadow: inset 0 0 38px #09111b65; border-radius: inherit; }
+.visual canvas { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+.scene-label, .panel-label { position: absolute; z-index: 1; inset-inline: clamp(12px, 4%, 27px); color: #d3dded; pointer-events: none; }
+.scene-label { top: clamp(13px, 4%, 25px); }
+.panel-label { bottom: clamp(12px, 3.5%, 23px); display: flex; justify-content: space-between; gap: 8px; font: clamp(.62rem, 1vw, .76rem)/1.3 var(--mono); }
+.panel-label span { color: var(--accent); text-align: right; }
+.readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 26px; border-block: 1px solid var(--rule); }
+.readout>div { padding: 11px 9px 10px 0; }
+.readout>div+div { padding-left: 12px; border-left: 1px solid var(--rule); }
+.readout span { display: block; font-size: .75rem; color: var(--muted); }
+.readout output, .readout .number { display: block; color: var(--accent); font: clamp(1.7rem, 3.8vw, 3.25rem)/1.11 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.075em; }
+.readout .phase-name { font: clamp(1.27rem, 2.65vw, 2.5rem)/1.12 var(--display); letter-spacing: -.045em; overflow-wrap: anywhere; min-height: 2.24em; }
+.control { margin-top: 22px; }
+.control label { display: block; font-size: .82rem; margin-bottom: 4px; }
+.control-row { display: flex; align-items: center; gap: 13px; }
+input[type=range] { width: 100%; min-width: 0; accent-color: var(--accent); cursor: ew-resize; min-height: 32px; margin: 0; }
+.play, .levels button { background: #d0e4ff0d; color: var(--text); border: 1px solid #aebdd34f; cursor: pointer; border-radius: 999px; }
+.play { height: 44px; width: 44px; flex-shrink: 0; display: grid; place-items: center; font-size: .85rem; }
+.play:hover, .levels button:hover { border-color: var(--accent); }
+.levels { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 13px; font-size: .8rem; color: var(--muted); }
+.levels button { min-width: 44px; min-height: 44px; font: .85rem/1.4 var(--mono); }
+.levels button[aria-pressed=true] { border-color: var(--accent); background: var(--accent); color: #191310; }
+.control-hint { display: flex; justify-content: space-between; color: var(--muted); font: .66rem/1.4 var(--mono); margin-top: 3px; }
+.season-info { margin-top: 10px; min-height: 1.45em; color: var(--accent); font-size: .78rem; }
+.about { border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; padding-block: clamp(47px, 7vw, 93px); }
+.about p+p { margin-top: 14px; }
+footer { border-top: 1px solid var(--rule); min-height: 76px; color: var(--muted); font-size: .8rem; }
+footer .brand { color: var(--text); }
+.noscript { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; }
+@media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .hero .copy { animation: enter .75s both; }
+  .hero .visual { animation: enter 1.05s .12s both; }
+  @supports (animation-timeline: view()) {
+    .chapter:not(.hero) .visual { animation: scene-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes scene-enter { from { opacity: .62; scale: .94; } to { opacity: 1; scale: 1; } }
+  }
+  @keyframes enter { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 950px) { .wrap { width: calc(100% - 54px); } .chapter { gap: 31px; } }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 36px); }
+  header { min-height: 61px; }
+  nav { gap: 13px; }
+  nav a { font-size: .74rem; }
+  .chapter, #moon, .about { grid-template-columns: 1fr; }
+  .chapter { gap: 0; padding-block: 33px 43px; }
+  .hero { min-height: 0; }
+  h1 { font-size: clamp(4.25rem, 15vw, 6.8rem); }
+  .copy { display: contents; }
+  .copy > * { order: 2; }
+  .copy > :is(.kicker,h1,h2,p) { order: 0; }
+  #moon .visual, .visual { order: 1; margin-top: 21px; aspect-ratio: 1.2; }
+  .panel-label { inset-inline: 12px; }
+  .copy p, .hero .copy p { margin-top: 15px; }
+  .readout { margin-top: 17px; }
+  .control { margin-top: 14px; }
+  .about { gap: 17px; }
+}
+@media (max-width: 495px) { nav a:last-child { display: none; } }
+@media (max-width: 345px) { nav { gap: 8px; } header .brand { font-size: .8rem; gap: 6px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.orbit-handle{position:absolute;z-index:3;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;cursor:grab;touch-action:none;opacity:0}
+.orbit-handle[data-ready]{opacity:1}
+.orbit-handle::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px #ffffff18,0 0 22px 4px var(--accent)}
+.orbit-handle:hover::before,.dragging .orbit-handle::before{box-shadow:0 0 0 7px #ffffff28,0 0 26px 6px var(--accent)}
+.dragging .orbit-handle{cursor:grabbing}
+.season-legend { list-style:none; margin:9px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; color:var(--muted); font-size:.75rem; }
+.season-legend[hidden]{display:none}
+@media(max-width:380px){.season-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.credits a{color:inherit}
+
+.live-clock {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  border:1px solid var(--rule);
+  border-radius:17px;
+  background:linear-gradient(115deg,#182637,#101923 50%,#131e2a);
+  margin:0 0 16px;
+}
+.live-panel { padding:15px clamp(12px,3vw,26px); min-width:0; }
+.live-panel + .live-panel { border-left:1px solid var(--rule); }
+.live-panel h2 { font:600 clamp(.72rem,2.1vw,.94rem)/1.3 var(--sans); letter-spacing:.015em; }
+.live-value { margin-top:5px; font:clamp(1.13rem,5.1vw,2.42rem)/1.1 var(--mono); color:var(--accent); font-variant-numeric:tabular-nums; letter-spacing:-.055em; }
+.live-indicator { display:inline-block; width:6px; height:6px; margin:0 0 .11em .2em; border-radius:50%; background:#b9edb7; box-shadow:0 0 11px #b9edb773; }
+.live-caption,.location-status { color:var(--muted); font:clamp(.65rem,1.8vw,.74rem)/1.45 var(--sans); margin-top:5px; }
+.location-button { display:inline-flex; align-items:center; gap:7px; color:var(--accent); background:#c5dfff12; border:1px solid var(--rule); border-radius:24px; min-height:38px; padding:4px 11px; margin-top:7px; font-size:clamp(.68rem,2.15vw,.83rem); cursor:pointer; }
+.location-button:hover { border-color:var(--accent); }
+.location-button:disabled { opacity:.65; cursor:progress; }
+.location-button[hidden] { display:none; }
+.location-status:empty { display:none; }
+.live-local:has(#live-local-reading:not([hidden])) .location-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.clock-comparison { margin:7px 0 0; display:flex; flex-wrap:wrap; gap:5px 16px; }
+.clock-comparison dt { color:var(--muted); font-size:.65rem; }
+.clock-comparison dd { margin:0; color:var(--text); font:clamp(.68rem,2vw,.86rem)/1.3 var(--mono); }
+.clock-difference { color:var(--accent); }
+.city-picker { margin-top:5px; font-size:.72rem; color:var(--muted); }
+.city-picker summary { cursor:pointer; padding-block:4px; color:var(--accent); }
+.city-picker label { display:block; margin-top:4px; }
+.city-fields { display:flex; gap:5px; align-items:center; }
+.city-fields input { min-width:0; width:100%; padding:6px; border:1px solid var(--rule); border-radius:5px; background:#141f2b; color:var(--text); font-size:.85rem; }
+.city-fields button { min-height:32px; margin:0; padding:3px 8px; }
+.city-results { list-style:none; margin:5px 0 0; padding:0; }
+.city-results:empty { display:none; }
+.city-results li + li { border-top:1px solid var(--rule); }
+.city-results button { display:block; width:100%; min-height:34px; padding:5px; border:0; background:transparent; color:var(--text); text-align:left; cursor:pointer; }
+.city-results button:hover { color:var(--accent); background:#c5dfff12; }
+.selected-city { display:block; color:var(--muted); font-size:.72rem; margin-top:4px; }
+@media(max-width:495px) {
+  nav a:nth-child(-n+2) { display:inline; }
+  .live-panel { padding-block:11px; }
+  .live-clock { border-radius:12px; margin-bottom:11px; }
+}
+</style>
+</head>
+<body id="top">
+<header class="wrap">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Natural System</a>
+  <nav aria-label="Op deze pagina"><a href="#earth">Aarde</a><a href="#moon">Maan</a><a href="#sun">Zon &amp; seizoen</a><a href="#standard">Open standaard</a><a href="https://naturalsystem.org/" lang="en" hreflang="en">EN</a></nav>
+</header>
+<main class="wrap">
+<section class="live-clock" aria-label="Natural System live time">
+  <div class="live-panel">
+    <h2>Earth Universal <span class="live-indicator" aria-hidden="true"></span></h2>
+    <div class="live-value" id="live-universal" role="timer" aria-label="Earth Universal">—</div>
+    <p class="live-caption">Eén gedeelde tijd</p>
+  </div>
+  <div class="live-panel live-local">
+    <h2>Earth Local</h2>
+    <button type="button" class="location-button" id="live-location">Gebruik mijn locatie <span aria-hidden="true">↗</span></button>
+    <div id="live-local-reading" hidden>
+      <span class="selected-city" id="selected-city"></span>
+      <div class="live-value" id="live-local" role="timer" aria-label="Earth Local">—</div>
+      <dl class="clock-comparison">
+        <div><dt>Zonnetijd</dt><dd id="solar-clock">—</dd></div>
+        <div><dt>Apparaatklok</dt><dd id="device-clock">—</dd></div>
+      </dl>
+      <p class="live-caption clock-difference" id="clock-difference"></p>
+    </div>
+    <p class="location-status" id="location-status" role="status"></p>
+    <details class="city-picker" id="city-picker">
+      <summary id="city-summary">Zoek een stad</summary>
+      <form id="city-form" role="search" aria-label="Find a city for Earth Local">
+        <label for="city-input">Stad of stad en land</label>
+        <div class="city-fields">
+          <input id="city-input" name="city" type="search" maxlength="100" placeholder="Den Haag" autocomplete="off" spellcheck="false">
+          <button type="submit" class="location-button">Zoek</button>
+        </div>
+      </form>
+      <p class="location-status" id="city-feedback" role="status"></p>
+      <ul class="city-results" id="city-results" aria-label="Gevonden steden"></ul>
+    </details>
+  </div>
+</section>
+
+  <noscript><p class="noscript">De illustraties gebruiken JavaScript. Hieronder kun je over de cycli lezen.</p></noscript>
+  <section class="hero chapter" id="earth" aria-labelledby="earth-title">
+    <div class="copy">
+      <span class="kicker">Aarde · Turn</span>
+      <h1 id="earth-title">Tijd in<br><em>beweging.</em></h1>
+      <p>Sleep de aarde of het bolletje. Earth Local volgt je positie. Earth Universal blijft gelijk voor hetzelfde moment.</p>
+      <div class="readout">
+        <div><span>Demo Local</span><output id="earth-local" for="earth-slider">500</output></div>
+        <div><span>Demo Universal</span><span class="number">500</span></div>
+      </div>
+      <div class="control">
+        <label for="earth-slider">Beweeg rond de aarde</label>
+        <div class="control-row"><input id="earth-slider" type="range" min="0" max="1000" value="0" step="1"><button class="play" type="button" data-play="earth" aria-label="Speel de aarde-illustratie af">▶</button></div>
+        <div class="control-hint"><span>Zonnemiddag</span><span>Zonnemiddernacht</span><span>Zonnemiddag</span></div>
+      </div>
+    </div>
+    <figure class="visual earth-visual" data-scene="earth">
+      <canvas id="earth-canvas" aria-hidden="true"></canvas>
+      <span class="orbit-handle" id="earth-handle" aria-hidden="true"></span>
+      <span class="scene-label" aria-hidden="true">01 / EARTH</span>
+      <figcaption class="panel-label">Eén gedeeld moment <span id="earth-status">Zonnemiddag</span></figcaption>
+    </figure>
+  </section>
+  <section class="chapter" id="moon" aria-labelledby="moon-title">
+    <div class="copy">
+      <span class="kicker">Maan · Maancyclus</span>
+      <h2 id="moon-title">Een veranderend<br>gezicht.</h2>
+      <p>Sleep het bolletje door de maancyclus. Moon Universal volgt de hoek tussen maan en zon. Volle maan wordt getoond van 490 tot 510. Nieuwe maan loopt van 990 via 000 naar 010.</p>
+      <div class="readout">
+        <div><span>Moon Universal</span><output id="moon-tick" for="moon-slider">340</output></div>
+        <div><span>Fase</span><output class="phase-name" id="moon-phase" for="moon-slider">Wassende maan</output></div>
+      </div>
+      <div class="control">
+        <label for="moon-slider">Beweeg door de maancyclus</label>
+        <div class="control-row"><input id="moon-slider" type="range" min="0" max="1000" value="340" step="1"><button class="play" type="button" data-play="moon" aria-label="Speel de maanillustratie af">▶</button></div>
+        <div class="control-hint"><span>Nieuw</span><span>Vol</span><span>Nieuw</span></div>
+      </div>
+    </div>
+
+    <figure class="visual moon-visual" data-scene="moon">
+      <canvas id="moon-canvas" aria-hidden="true"></canvas>
+      <span class="orbit-handle" id="moon-handle" aria-hidden="true"></span>
+      <span class="scene-label" aria-hidden="true">02 / MOON</span>
+      <figcaption class="panel-label">Fasehoek <span id="moon-angle">122.4°</span></figcaption>
+    </figure>
+  </section>
+  <section class="chapter" id="sun" aria-labelledby="sun-title">
+    <div class="copy">
+      <span class="kicker">Zon · Orbit &amp; seizoen</span>
+      <h2 id="sun-title">De vorm van<br>een jaar.</h2>
+      <p>Sleep het bolletje van de ene maart-equinox naar de volgende. In Den Haag begint de cyclus met Awakening. De seizoenen vloeien onderweg in elkaar over.</p>
+      <div class="readout">
+        <div><span>Zonpositie</span><output id="sun-tick" for="sun-slider">180</output></div>
+        <div><span>Seizoen in Den Haag</span><output class="phase-name" id="season-name" for="sun-slider">Blooming</output></div>
+      </div>
+      <div class="season-info" id="season-weights" aria-live="off">Blooming 720 · Awakening 280</div>
+      <div class="control">
+        <label for="sun-slider">Beweeg door het zonnejaar</label>
+        <div class="control-row"><input id="sun-slider" type="range" min="0" max="1000" value="180" step="1"><button class="play" type="button" data-play="sun" aria-label="Speel de zonillustratie af">▶</button></div>
+        <div class="control-hint"><span>Maart-equinox</span><span>Maart-equinox</span></div>
+      </div>
+      <ul class="season-legend" id="season-legend" aria-label="Namen van seizoensfasen" hidden></ul>
+      <div class="levels" role="group" aria-label="Season reference points"><span>Herkenningspunten</span><button type="button" data-level="2" aria-pressed="false">2</button><button type="button" data-level="4" aria-pressed="true">4</button><button type="button" data-level="8" aria-pressed="false">8</button></div>
+    </div>
+
+    <figure class="visual sun-visual" data-scene="sun">
+      <canvas id="sun-canvas" aria-hidden="true"></canvas>
+      <span class="orbit-handle" id="sun-handle" aria-hidden="true"></span>
+      <span class="scene-label" aria-hidden="true">03 / SOLAR YEAR</span>
+      <figcaption class="panel-label">Seizoen · Den Haag <span id="orbit-angle">64.8°</span></figcaption>
+    </figure>
+  </section>
+  <section class="about" id="standard" aria-labelledby="standard-title">
+    <h2 id="standard-title">Open voor<br>iedereen.</h2>
+    <div>
+      <p>Natural System is een onafhankelijk project zonder winstoogmerk. Het ontwikkelt een open standaard en opensourcesoftware die iedereen mag gebruiken en uitbreiden. Het begon met een maankalender en groeide uit tot ReTime, de eerste app rond het systeem.</p>
+      <p><a href="/docs/Reinventing-Time-EN.md">Lees de paper (EN)</a> · <a href="https://github.com/deejfit/natural-system">Bekijk de broncode</a></p>
+      <p>Iedere cyclus heeft 1.000 Ticks. Iedere Tick heeft 1.000 Pulses. Local toont een cyclus vanuit jouw plek. Universal geeft je een gedeelde referentie voor hetzelfde moment.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Natural System</a><span class="credits">Gestart door David Jupijn · Steden van <a href="https://www.geonames.org/">GeoNames</a> · Kaarten van <a href="https://play.solarsystemscope.com/textures/">Solar System Scope</a> onder <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, geschaald en opnieuw belicht.</span></footer>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const day = 1440;
+  const radians = Math.PI / 180;
+  const equinox = new Date(Date.UTC(2026, 2, 20, 14, 46));
+  const locationButton = byId('live-location');
+  const status = byId('location-status');
+  const picker = byId('city-picker');
+  const cityInput = byId('city-input');
+  const cityResults = byId('city-results');
+  const cityFeedback = byId('city-feedback');
+  const countryNames = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['nl'], {type:'region'}) : null;
+  let cityIndex;
+  let citySearchRequest = 0;
+  let suggestions = [];
+  let longitude = null;
+  let locationRequest = 0;
+  let clockTimer;
+  const pulsesPerTurn = 1000000;
+  const millisecondsPerPulse = day * 60000 / pulsesPerTurn;
+
+  function wrap(value, range) {
+    return ((value % range) + range) % range;
+  }
+
+  function utcMinutes(date) {
+    return date.getUTCHours() * 60 + date.getUTCMinutes()
+      + date.getUTCSeconds() / 60 + date.getUTCMilliseconds() / 60000;
+  }
+
+  function equationOfTime(date) {
+    const t = (date.getTime() / 86400000 + 2440587.5 - 2451545) / 36525;
+    const meanLongitude = wrap(280.46646 + t * (36000.76983 + t * 0.0003032), 360) * radians;
+    const anomaly = (357.52911 + t * (35999.05029 - 0.0001537 * t)) * radians;
+    const eccentricity = 0.016708634 - t * (0.000042037 + 0.0000001267 * t);
+    const meanObliquity = 23 + (26 + (21.448 - t * (46.815 + t * (0.00059 - t * 0.001813))) / 60) / 60;
+    const obliquity = (meanObliquity + 0.00256 * Math.cos((125.04 - 1934.136 * t) * radians)) * radians;
+    const y = Math.tan(obliquity / 2) ** 2;
+    return 4 / radians * (
+      y * Math.sin(2 * meanLongitude) - 2 * eccentricity * Math.sin(anomaly)
+      + 4 * eccentricity * y * Math.sin(anomaly) * Math.cos(2 * meanLongitude)
+      - 0.5 * y ** 2 * Math.sin(4 * meanLongitude)
+      - 1.25 * eccentricity ** 2 * Math.sin(2 * anomaly)
+    );
+  }
+
+  // Set apparent solar midnight at the March 2026 reference instant.
+  const universalMeridian = wrap((day - utcMinutes(equinox) - equationOfTime(equinox)) / 4 + 180, 360) - 180;
+
+  function pulsePosition(solarMinutes) {
+    return wrap(solarMinutes, day) / day * pulsesPerTurn;
+  }
+
+  function naturalTime(position) {
+    const pulses = Math.floor(position);
+    return String(Math.floor(pulses / 1000)).padStart(3, '0') + ',' + String(pulses % 1000).padStart(3, '0');
+  }
+
+  function conventionalTime(minutes) {
+    const seconds = Math.floor(wrap(minutes, day) * 60);
+    return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+      .map(value => String(value).padStart(2, '0')).join(':');
+  }
+
+  function clockDifference(solar, device) {
+    const delta = wrap(solar - device + day / 2, day) - day / 2;
+    const total = Math.round(Math.abs(delta));
+    if (total === 0) return 'Minder dan 1 min verschil';
+    const hours = Math.floor(total / 60);
+    const minutes = total % 60;
+    const amount = [hours ? hours + ' h' : '', minutes ? minutes + ' min' : ''].filter(Boolean).join(' ');
+    return 'Ongeveer ' + amount + (delta < 0 ? ' achter op je apparaat' : ' voor op je apparaat');
+  }
+
+  function show(id, text) {
+    const element = byId(id);
+    if (element.textContent !== text) element.textContent = text;
+  }
+
+  function untilNextPulse(position) {
+    return (Math.floor(position) + 1 - position) * millisecondsPerPulse;
+  }
+
+  function refreshClock() {
+    window.clearTimeout(clockTimer);
+    if (document.hidden) return;
+    const now = new Date();
+    const utc = utcMinutes(now);
+    const base = utc + equationOfTime(now);
+    const universalPosition = pulsePosition(base + 4 * universalMeridian);
+    show('live-universal', naturalTime(universalPosition));
+    let delay = untilNextPulse(universalPosition);
+
+    if (longitude !== null) {
+      const solar = base + 4 * longitude;
+      const localPosition = pulsePosition(solar);
+      const device = utc - now.getTimezoneOffset();
+      show('live-local', naturalTime(localPosition));
+      show('solar-clock', conventionalTime(solar));
+      show('device-clock', conventionalTime(device));
+      show('clock-difference', clockDifference(solar, device));
+      delay = Math.min(delay, untilNextPulse(localPosition));
+    }
+
+    // Read the system clock at every boundary so delayed callbacks cannot cause drift.
+    clockTimer = window.setTimeout(refreshClock, Math.ceil(delay + 1));
+  }
+
+  function selectLongitude(value, place) {
+    if (!Number.isFinite(value) || value < -180 || value > 180) return;
+    locationRequest++;
+    citySearchRequest++;
+    longitude = value;
+    byId('live-local-reading').hidden = false;
+    locationButton.hidden = true;
+    locationButton.disabled = false;
+    picker.open = false;
+    byId('city-summary').textContent = 'Andere stad';
+    byId('selected-city').textContent = place;
+    cityFeedback.textContent = '';
+    cityResults.replaceChildren();
+    refreshClock();
+    status.textContent = 'Lokale klok is klaar.';
+  }
+
+  function showLocationError(message) {
+    status.textContent = message;
+    locationButton.disabled = false;
+    locationButton.firstChild.textContent = 'Gebruik mijn locatie ';
+    picker.open = true;
+  }
+
+  locationButton.addEventListener('click', () => {
+    const policy = document.permissionsPolicy ?? document.featurePolicy;
+    if (!window.isSecureContext || !navigator.geolocation || policy?.allowsFeature('geolocation') === false) {
+      showLocationError('Locatie is hier niet beschikbaar. Zoek hieronder je stad.');
+      return;
+    }
+    const request = ++locationRequest;
+    locationButton.disabled = true;
+    locationButton.firstChild.textContent = 'Locatie zoeken ';
+    status.textContent = '';
+    navigator.geolocation.getCurrentPosition(
+      position => {
+        if (request === locationRequest) selectLongitude(position.coords.longitude, 'Huidige locatie');
+      },
+      error => {
+        if (request !== locationRequest) return;
+        const message = error.code === 1 ? 'Locatietoegang is geblokkeerd in deze browser of voorvertoning.' : 'Je locatie kon niet worden bepaald.';
+        showLocationError(message + ' Zoek hieronder je stad.');
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+    );
+  });
+
+  function normalize(value) {
+    return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  }
+
+  async function indexCities() {
+    const response = await fetch('/assets/cities.json.gz');
+    if (!response.ok || !response.body) throw new Error('City data unavailable');
+    const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+    const rows = await new Response(stream).json();
+    const countries = new Map();
+    return rows.map(([name, code, region, lng, aliases]) => {
+      if (!countries.has(code)) countries.set(code, countryNames?.of(code) ?? code);
+      const country = countries.get(code);
+      const names = [name, ...aliases].map(normalize);
+      return {
+        label: [name, region, country].filter(Boolean).join(', '),
+        lng, names, area: normalize([region, country, code].join(' '))
+      };
+    });
+  }
+
+  function findCities(typed, index) {
+    const query = normalize(typed);
+    if (query.length < 2) return [];
+    const [cityPart, areaPart] = typed.split(',', 2).map(normalize);
+    const matches = [];
+    for (const city of index) {
+      if (areaPart && !city.area.includes(areaPart)) continue;
+      let rank = 4;
+      for (const name of city.names) {
+        if (name === cityPart) { rank = 0; break; }
+        if (name.startsWith(cityPart)) rank = Math.min(rank, 1);
+        else if (!areaPart && (name + ' ' + city.area).startsWith(query)) rank = Math.min(rank, 2);
+        else if (name.includes(cityPart)) rank = Math.min(rank, 3);
+      }
+      if (rank < 4) matches.push({city, rank});
+    }
+    return matches.sort((a,b) => a.rank-b.rank).slice(0,7).map(({city}) => city);
+  }
+
+  async function searchCities() {
+    const request = ++citySearchRequest;
+    const value = cityInput.value;
+    if (normalize(value).length < 2) {
+      suggestions = [];
+      cityResults.replaceChildren();
+      cityFeedback.textContent = '';
+      return false;
+    }
+
+    cityFeedback.textContent = 'Zoeken…';
+    try {
+      cityIndex ??= indexCities();
+      const index = await cityIndex;
+      if (request !== citySearchRequest) return false;
+      suggestions = findCities(value, index);
+    } catch (error) {
+      if (request !== citySearchRequest) return false;
+      cityIndex = undefined;
+      cityResults.replaceChildren();
+      suggestions = [];
+      cityFeedback.textContent = 'Stadszoeken kon in deze browser niet worden geladen.';
+      return false;
+    }
+    const buttons = suggestions.map(city => {
+      const row = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = city.label;
+      button.addEventListener('click', () => selectLongitude(city.lng, city.label));
+      row.append(button);
+      return row;
+    });
+    cityResults.replaceChildren(...buttons);
+    cityFeedback.textContent = buttons.length
+      ? buttons.length + ' ' + (buttons.length === 1 ? 'stad gevonden' : 'steden gevonden')
+      : 'Geen resultaten. Probeer een andere spelling of een stad in de buurt.';
+    return true;
+  }
+
+  cityInput.addEventListener('input', searchCities);
+  cityInput.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown' && suggestions.length) {
+      event.preventDefault();
+      cityResults.querySelector('button').focus();
+    }
+  });
+  byId('city-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!await searchCities()) return;
+    if (suggestions.length === 1) selectLongitude(suggestions[0].lng, suggestions[0].label);
+    else cityResults.querySelector('button')?.focus();
+  });
+
+  refreshClock();
+  document.addEventListener('visibilitychange', refreshClock);
+})();
+</script>
+<script type="application/octet-stream" data-texture="earth" data-url="/assets/earth.webp"></script>
+<script type="application/octet-stream" data-texture="moon" data-url="/assets/moon.webp"></script>
+<script type="application/octet-stream" data-texture="clouds" data-url="/assets/clouds.webp"></script>
+<script type="application/octet-stream" data-texture="sun" data-url="/assets/sun.webp"></script>
+<script type="application/octet-stream" data-texture="night" data-url="/assets/night.webp"></script>
+<script>
+(() => {
+  'use strict';
+  const tau = Math.PI * 2;
+  const byId = id => document.getElementById(id);
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const colors = ['#bdeda9','#ffe19d','#ed9c83','#a8bdf5'];
+  const names = ['Awakening','Blooming','Release','Rest'];
+  const detailedNames=['Awakening','Unfolding','Blooming','Ripening','Release','Settling','Rest','Stirring'];
+  const values = {earth: 0, moon: 340, sun: 180};
+  const sliders = {};
+  const surfaces = {};
+  const size = 256;
+  const stars = Array.from({length: 760}, (_, i) => {
+    const z=2*hash(i*41+8)-1, angle=tau*hash(i*77+16);
+    const radius=Math.sqrt(1-z*z);
+    return [radius*Math.cos(angle),radius*Math.sin(angle),z,hash(i*199+44)];
+  });
+  const visible=new Set(['earth']);
+  let previousFrame=null;
+  let ambientTime=0;
+  let lastAmbientPaint=-Infinity;
+  let level = 4;
+  let playing = null;
+  let started = 0;
+  let startValue = 0;
+  let raf = 0;
+  const dirty = new Set();
+  let settling = null;
+
+  function hash(x) {
+    const n = Math.sin(x * 127.1 + 31.7) * 43758.5453;
+    return n - Math.floor(n);
+  }
+
+  function noise(x,y) {
+    const i = Math.floor(x), j = Math.floor(y);
+    let u=x-i,v=y-j;
+    u=u*u*(3-2*u);
+    v=v*v*(3-2*v);
+    const a=hash(i+331*j),b=hash(i+1+331*j),c=hash(i+331*(j+1)),d=hash(i+1+331*(j+1));
+    return (a+(b-a)*u)*(1-v)+(c+(d-c)*u)*v;
+  }
+
+  function field(x,y) {
+    return noise(x,y)*.53+noise(2.07*x+4,2.07*y)*.26+noise(5*x,5*y-8)*.14+noise(12*x,12*y)*.07;
+  }
+
+  const continents = [
+    [[-168,68],[-156,72],[-138,70],[-124,73],[-108,75],[-86,73],[-67,60],[-57,52],[-68,45],[-77,36],[-80,25],[-89,21],[-98,22],[-86,15],[-78,9],[-82,8],[-95,16],[-105,21],[-118,32],[-125,47],[-132,56],[-145,59],[-154,58],[-165,63]],
+    [[-81,10],[-71,12],[-59,7],[-50,2],[-36,-6],[-39,-17],[-51,-28],[-57,-39],[-65,-55],[-73,-50],[-75,-35],[-71,-18],[-79,-8]],
+    [[-73,77],[-57,85],[-22,83],[-18,72],[-38,60],[-54,62],[-62,72]],
+    [[-11,36],[-10,44],[-1,52],[8,55],[5,61],[15,71],[31,71],[44,67],[62,70],[83,73],[110,74],[138,71],[166,68],[179,65],[170,57],[152,56],[139,47],[129,43],[127,34],[120,31],[122,24],[109,21],[105,9],[96,5],[95,16],[88,22],[82,9],[75,8],[66,24],[58,26],[54,15],[46,12],[43,24],[35,31],[30,40],[19,41],[15,37],[9,44],[1,43],[-4,36]],
+    [[-17,15],[-15,28],[-8,36],[11,37],[25,32],[33,31],[37,19],[43,11],[51,11],[44,1],[39,-8],[40,-18],[31,-29],[19,-35],[13,-34],[10,-20],[10,-6],[5,5],[-5,5],[-13,8]],
+    [[113,-22],[115,-34],[126,-33],[135,-35],[146,-40],[153,-29],[151,-23],[145,-16],[142,-10],[136,-17],[128,-14],[122,-17]],
+    [[95,5],[107,0],[114,4],[119,0],[123,-6],[115,-8],[105,-7],[98,-4]],
+    [[130,-2],[141,-2],[150,-10],[141,-9],[135,-5]], [[47,-13],[50,-16],[46,-26],[43,-24]], [[129,33],[134,35],[143,45],[145,43],[140,34]],
+    [[-10,50],[-4,58],[0,56],[1,51]], [[165,-47],[174,-36],[178,-38],[173,-44]],
+  ];
+
+  function landMask(width, height) {
+    const canvas=document.createElement('canvas');
+    canvas.width=width;
+    canvas.height=height;
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='#fff';
+    for(const outline of continents){
+      ctx.beginPath();
+      outline.forEach(([lon,lat],i)=>{
+        const x=(lon+180)/360*width,y=(90-lat)/180*height;
+        if(i===0)ctx.moveTo(x,y);
+        else ctx.lineTo(x,y);
+      });
+      ctx.closePath();
+      ctx.fill();
+    }
+    const data=ctx.getImageData(0,0,width,height).data;
+    return (x,y)=>data[(y*width+x)*4+3]/255;
+  }
+
+  function texture(kind) {
+    const width=512, height=256;
+    const pixels=new Uint8ClampedArray(width*height*3);
+    const mask=kind==='earth'?landMask(width,height):null;
+    const craters=[[.2,.37,16],[.27,.53,10],[.38,.65,19],[.48,.49,9],[.58,.29,15],[.66,.61,20],[.72,.44,13],[.82,.7,18],[.91,.37,13]];
+    for(let j=0;j<height;j++) for(let i=0;i<width;i++){
+      const u=i/width,v=j/height,n=field(u*12,v*7);
+      const k=(j*width+i)*3;
+      if(kind==='moon'){
+        const mare=field(u*7+23,v*5+4), gray=145+65*n-(mare<.43?42:0);
+        let shade=0;
+        for(const [a,b,r] of craters){
+          const x=i-a*width,y=j-b*height,d=Math.hypot(x,y);
+          if(d<r*1.17) shade+=(d>r*.8?23:-18)+x/r*10;
+        }
+        pixels[k]=gray+shade+10;pixels[k+1]=gray+shade+5;pixels[k+2]=gray+shade;
+      } else {
+        const land=mask(i,j);
+        const ice=Math.max(0,Math.abs(v-.5)-.38)*5.8;
+        const cloud=Math.max(0,noise(u*21+2*Math.sin(v*14),v*14+u*5)*.64+noise(u*37,v*35)*.36-.61)*1.5;
+        const ocean=[9+30*n,38+65*n,73+105*n];
+        const ground=[58+125*n,69+100*n,46+71*n];
+        const rgb=ocean.map((shade,c)=>shade+(ground[c]-shade)*land);
+        for(let c=0;c<3;c++) pixels[k+c]=rgb[c]*(1-cloud)*(1-ice)+232*(cloud+ice-cloud*ice);
+      }
+    }
+    return {pixels,width,height};
+  }
+
+  function sphere(kind) {
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=size;
+    const ctx=canvas.getContext('2d');
+    const frame=ctx.createImageData(size,size);
+    const map=[];
+    for(let j=0;j<size;j++) for(let i=0;i<size;i++){
+      const x=(i+.5-size/2)/(size/2-2), y=(j+.5-size/2)/(size/2-2), d=x*x+y*y;
+      if(d>=1) continue;
+      const z=Math.sqrt(1-d);
+      const tilt=.30, latitude=y*Math.cos(tilt)-z*Math.sin(tilt);
+      const longitude=Math.atan2(x,z*Math.cos(tilt)+y*Math.sin(tilt))/tau+.5;
+      map.push([4*(j*size+i),x,y,z,longitude,Math.asin(latitude)/Math.PI+.5]);
+    }
+    return {canvas,ctx,frame,map,texture:texture(kind)};
+  }
+
+  let gpu;
+  try {gpu=planetRenderer();} catch (error) {console.warn('Planet renderer:',error);}
+  const fallbackBodies={};
+
+  function bodyImage(key,target,light,rotation,cloudDrift,legacy){
+    if(visible.has(key))gpu?.prepare(key);
+    if(gpu?.available(key))return gpu.draw(key,target,light,rotation,cloudDrift);
+    if(key==='sun')return null;
+    if(!fallbackBodies[key])fallbackBodies[key]=sphere(key);
+    return shade(fallbackBodies[key],legacy);
+  }
+
+  function planetRenderer() {
+    const canvas=document.createElement('canvas');
+    const gl=canvas.getContext('webgl', {alpha:true, antialias:false, premultipliedAlpha:false});
+    if(!gl)return null;
+
+    const vertex=`
+      attribute vec2 point;
+      varying vec2 position;
+      void main(){position=point;gl_Position=vec4(point,0.0,1.0);}
+    `;
+    const fragment=`
+      precision highp float;
+      varying vec2 position;
+      uniform sampler2D surfaceMap, cloudMap, nightMap;
+      uniform vec3 light;
+      uniform float rotation, cloudDrift, side, detail, opacity;
+      const float PI=3.14159265359;
+      vec2 uv(vec3 n){
+        return vec2(fract(atan(n.x,n.z)/(2.0*PI)+0.5+rotation),
+                    0.5-asin(clamp(n.y,-1.0,1.0))/PI);
+      }
+      float gray(vec3 c){return dot(c,vec3(0.299,0.587,0.114));}
+      void main(){
+        float rr=dot(position,position);
+        if(rr>1.0){gl_FragColor=vec4(0.0);return;}
+        vec3 n=vec3(position,sqrt(1.0-rr));
+        float angle=side<0.5?0.27:0.065;
+        float c=cos(angle),s=sin(angle);
+        vec3 inclined=vec3(n.x,n.y*c+n.z*s,n.z*c-n.y*s);
+        vec2 st=uv(inclined);
+        vec3 albedo=texture2D(surfaceMap,st).rgb;
+        float sun=dot(n,light);
+        float diffuse=max(0.0,sun);
+        float rim=pow(1.0-n.z,3.8);
+        vec3 color;
+        if(side<0.5){
+          vec2 upper=vec2(fract(st.x+cloudDrift),st.y);
+          float clouds=pow(gray(texture2D(cloudMap,upper).rgb),1.32);
+          vec3 terrain=albedo*(0.035+0.97*smoothstep(-0.15,0.82,sun));
+          vec3 city=texture2D(nightMap,st).rgb;
+          terrain+=city*(0.66*(1.0-smoothstep(-0.34,0.12,sun)));
+          vec3 cloudColor=vec3(0.84,0.92,1.0)*(0.12+0.99*diffuse);
+          color=mix(terrain,cloudColor,clouds*0.79);
+          float spec=pow(max(0.0,dot(reflect(-light,n),vec3(0.0,0.0,1.0))),35.0);
+          float ocean=smoothstep(0.015,0.15,albedo.b-albedo.r);
+          color+=vec3(0.78,0.87,1.0)*spec*ocean*(1.0-clouds)*diffuse*0.22;
+          color+=vec3(0.19,0.48,1.0)*rim*(0.09+0.46*smoothstep(-0.21,0.6,sun));
+        }else if(side<1.5){
+          float dx=gray(texture2D(surfaceMap,st+vec2(detail,0.0)).rgb)-gray(albedo);
+          float dy=gray(texture2D(surfaceMap,st+vec2(0.0,detail)).rgb)-gray(albedo);
+          vec3 bumped=normalize(n+vec3(dx*0.19,-dy*0.19,0.0));
+          float lunarLight=max(0.0,dot(light,bumped));
+          color=pow(albedo,vec3(0.89))*(0.06+0.93*pow(lunarLight,0.69));
+          color*=vec3(1.025,1.01,0.985);
+        }else{
+          color=vec3(1.0,0.43,0.105)*0.43+pow(albedo,vec3(1.7))*vec3(1.0,0.82,0.55)*0.87;
+          color*=0.75+0.25*n.z;
+        }
+        float edge=smoothstep(0.0,2.4*detail,1.0-sqrt(rr));
+        gl_FragColor=vec4(color,edge*opacity);
+      }
+    `;
+    function compile(type,source){
+      const shader=gl.createShader(type);
+      gl.shaderSource(shader,source);
+      gl.compileShader(shader);
+      if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader));
+      return shader;
+    }
+    const program=gl.createProgram();
+    gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));
+    gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    const geometry=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,geometry);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const points=gl.getAttribLocation(program,'point');
+    gl.enableVertexAttribArray(points);
+    gl.vertexAttribPointer(points,2,gl.FLOAT,false,0,0);
+    const uniforms={};
+    for(const name of ['surfaceMap','cloudMap','nightMap','light','rotation','cloudDrift','side','detail','opacity']){
+      uniforms[name]=gl.getUniformLocation(program,name);
+    }
+    gl.uniform1i(uniforms.surfaceMap,0);
+    gl.uniform1i(uniforms.cloudMap,1);
+    gl.uniform1i(uniforms.nightMap,2);
+    const neutral=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,neutral);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
+    const maps={};
+    const maxTextureSize=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    const payloads=new Map(Array.from(document.querySelectorAll('[data-texture]'),el=>[el.dataset.texture,el]));
+    function load(key){
+      const payload=payloads.get(key);
+      if(!payload)return;
+      payloads.delete(key);
+      const image=new Image();
+      image.onload=()=>{
+        let source=image;
+        if(image.width>maxTextureSize){
+          source=document.createElement('canvas');
+          source.width=maxTextureSize;
+          source.height=maxTextureSize/2;
+          source.getContext('2d').drawImage(image,0,0,source.width,source.height);
+        }
+        const map=gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D,map);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        maps[key]=map;
+        requestDraw(key==='clouds'||key==='night'?'earth':key);
+      };
+      image.src=payload.dataset.url;
+    }
+    return {
+      canvas,
+      prepare(key){
+        load(key);
+        if(key==='earth'){load('clouds');load('night');}
+      },
+      available(key){return !gl.isContextLost()&&Boolean(maps[key]);},
+      draw(key,resolution,light,rotation,cloudDrift=0){
+        if(canvas.width!==resolution||canvas.height!==resolution)canvas.width=canvas.height=resolution;
+        gl.viewport(0,0,resolution,resolution);
+        for(const [unit,name] of [[0,key],[1,'clouds'],[2,'night']]){
+          gl.activeTexture(gl.TEXTURE0+unit);
+          gl.bindTexture(gl.TEXTURE_2D,maps[name]||neutral);
+        }
+        gl.uniform3f(uniforms.light,...light);
+        gl.uniform1f(uniforms.rotation,rotation);
+        gl.uniform1f(uniforms.cloudDrift,cloudDrift);
+        gl.uniform1f(uniforms.side,key==='earth'?0:key==='moon'?1:2);
+        gl.uniform1f(uniforms.detail,1/4096);
+        gl.uniform1f(uniforms.opacity,1);
+        gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+        return canvas;
+      }
+    };
+  }
+
+  function shade(ball, opts) {
+    const {canvas,ctx,frame,map,texture:tex}=ball;
+    const arr=frame.data;
+    const {lightX,lightZ,rotation,ambient,blue}=opts;
+    for(const [id,x,y,z,u,v] of map){
+      const offset=u+rotation;
+      const row=Math.min(tex.height-1,Math.floor(v*tex.height));
+      const col=Math.floor((offset-Math.floor(offset))*tex.width);
+      const src=3*(row*tex.width+col);
+      const dot=x*lightX+z*lightZ;
+      const light=ambient+.94*Math.max(0,dot);
+      const rim=blue*(1-z)**3*(.25+.75*Math.max(0,dot));
+      arr[id]=tex.pixels[src]*light+rim*.28;
+      arr[id+1]=tex.pixels[src+1]*light+rim*.64;
+      arr[id+2]=tex.pixels[src+2]*light+rim;
+      arr[id+3]=255*Math.min(1,z*19);
+    }
+    ctx.putImageData(frame,0,0);
+    return canvas;
+  }
+
+  function circle(ctx,x,y,r) {
+    ctx.beginPath();ctx.arc(x,y,r,0,tau);
+  }
+
+  function point(ctx,x,y,r,color) {
+    circle(ctx,x,y,r);ctx.fillStyle=color;ctx.fill();
+  }
+
+  function ring(ctx,x,y,r,color) {
+    circle(ctx,x,y,r);ctx.strokeStyle=color;ctx.lineWidth=1;ctx.stroke();
+  }
+
+  function setup(key) {
+    const canvas=byId(key+'-canvas');
+    const s={canvas,ctx:canvas.getContext('2d'),w:1,h:1,dpr:1};
+    const resize=()=>{
+      const b=canvas.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,3);
+      s.dpr=dpr;
+      s.w=Math.max(1,b.width);s.h=Math.max(1,b.height);
+      canvas.width=Math.round(s.w*dpr);canvas.height=Math.round(s.h*dpr);
+      s.ctx.setTransform(dpr,0,0,dpr,0,0);
+      requestDraw(key);
+    };
+    new ResizeObserver(resize).observe(canvas);
+    return s;
+  }
+
+  function backdrop(s,palette,viewAngle){
+    const {ctx,w,h}=s, x=w/2,y=h/2,m=Math.min(w,h);
+    ctx.clearRect(0,0,w,h);
+    const g=ctx.createRadialGradient(x,y,0,x,y,m*.68);
+    g.addColorStop(0,palette);g.addColorStop(1,'#10161200');
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    // Keep stars fixed on a sphere. A change in the observer or camera changes their projection.
+    const c=Math.cos(viewAngle),d=Math.sin(viewAngle), tilt=.22;
+    const cosTilt=Math.cos(tilt),sinTilt=Math.sin(tilt);
+    for(const [sx,sy,sz,intensity] of stars){
+      const vx=c*sx+d*sz, depth=c*sz-d*sx;
+      const vy=sy*cosTilt-depth*sinTilt, vz=depth*cosTilt+sy*sinTilt;
+      if(vz<=0)continue;
+      const px=x+m*.89*vx/vz,py=y+m*.89*vy/vz;
+      if(px<0||px>w||py<0||py>h)continue;
+      const alpha=.10+intensity**2*.65;
+      point(ctx,px,py,.35+intensity**3*.93,'rgba(215,230,254,'+alpha+')');
+    }
+    return {ctx,x,y,m};
+  }
+
+  function orbitMarker(key,s,r,phase){
+    const node=byId(key+'-handle');
+    const x=s.w/2+r*Math.cos(phase),y=s.h/2+r*Math.sin(phase);
+    node.style.left=x+'px';
+    node.style.top=y+'px';
+    node.setAttribute('data-ready','');
+  }
+
+  function physicalSize(s,r){
+    return Math.max(2,Math.min(2160,Math.ceil(r*s.dpr/2)*4));
+  }
+
+  function halo(ctx,x,y,inner,outer,color) {
+    const g=ctx.createRadialGradient(x,y,inner,x,y,outer);
+    g.addColorStop(0,color);g.addColorStop(1,'#ffffff00');
+    ctx.fillStyle=g;circle(ctx,x,y,outer);ctx.fill();
+  }
+
+  function drawEarth(s,turn,time){
+    const angle=turn/1000*tau;
+    const {ctx,x,y,m}=backdrop(s,'#2337538c',angle+time*.000018);
+    const r=m*.337,outer=m*.435;
+    ring(ctx,x,y,outer,'#a8c4ff30');
+    ring(ctx,x,y,outer+10,'#a8c4ff18');
+    halo(ctx,x,y,r*.89,r*1.25,'#4e9ef371');
+    const lx=-Math.sin(angle),lz=Math.cos(angle);
+    const rotation=turn/1000+.035;
+    const ball=bodyImage('earth',physicalSize(s,r),[lx,0,lz],rotation,time*.0000048,
+      {lightX:lx,lightZ:lz,rotation,ambient:.16,blue:143});
+    ctx.drawImage(ball,x-r,y-r,r*2,r*2);
+    const markerY=y-r*.16;
+    ctx.beginPath();
+    ctx.moveTo(x-15,markerY);ctx.lineTo(x+15,markerY);
+    ctx.moveTo(x,markerY-15);ctx.lineTo(x,markerY+15);
+    ctx.strokeStyle='#d5efff88';ctx.stroke();
+    ring(ctx,x,markerY,10,'#d7efff');
+    point(ctx,x,markerY,2,'#eaf6ff');
+    orbitMarker('earth',s,outer,angle-Math.PI/2);
+  }
+
+  function drawMoon(s,value,time){
+    const phase=value/1000*tau;
+    const {ctx,x,y,m}=backdrop(s,'#343c5258',.8+phase*.10+time*.000013);
+    const radius=m*.337, orbit=m*.433;
+    ring(ctx,x,y,orbit,'#eee4d039');
+    halo(ctx,x,y,radius*.92,radius*1.20,'#d8cdb824');
+    const lx=Math.sin(phase),lz=-Math.cos(phase);
+    const ball=bodyImage('moon',physicalSize(s,radius),[lx,0,lz],0,0,
+      {lightX:lx,lightZ:lz,rotation:.94,ambient:.105,blue:0});
+    ctx.drawImage(ball,x-radius,y-radius,radius*2,radius*2);
+    orbitMarker('moon',s,orbit,phase-Math.PI/2);
+  }
+
+  function solarFlares(ctx,x,y,r,time){
+    for(let i=0;i<13;i++){
+      const angle=i/13*tau+.23+hash(i+1)*.23;
+      const swell=.68+.32*Math.sin(time*.00072+i*2.7);
+      const base=r*.96, peak=r*(1.15+swell*(.19+hash(i+18)*.48));
+      if(i%3===0){
+        halo(ctx,x+Math.cos(angle)*r*.90,y+Math.sin(angle)*r*.90,1,r*.48,'#ff99445b');
+      }
+      for(let j=0;j<7;j++){
+        const spread=(j-3)*.008;
+        ctx.beginPath();
+        ctx.moveTo(x+Math.cos(angle-.14+spread)*base,y+Math.sin(angle-.14+spread)*base);
+        ctx.bezierCurveTo(x+Math.cos(angle-.15+spread)*peak,y+Math.sin(angle-.15+spread)*peak,
+          x+Math.cos(angle+.20+spread)*peak,y+Math.sin(angle+.20+spread)*peak,
+          x+Math.cos(angle+.16+spread)*base,y+Math.sin(angle+.16+spread)*base);
+        ctx.lineWidth=j===3?1.15:.65;
+        ctx.strokeStyle='rgba(255,'+(117+j*14)+',49,'+(.085+swell*.15)+')';
+        ctx.stroke();
+      }
+    }
+    ctx.lineWidth=1;
+  }
+
+  function drawSun(s,value,time){
+    const {ctx,x,y,m}=backdrop(s,'#643e2a56',1.8+value/1000*.12+time*.000015);
+    const orbit=m*.278, phase=value/1000*tau-Math.PI/2;
+    const sun=m*.105;
+    halo(ctx,x,y,sun*.69,sun*2.8,'#ff9b4e70');
+    solarFlares(ctx,x,y,sun,time);
+    const sunlight=ctx.createRadialGradient(x-sun*.32,y-sun*.3,0,x,y,sun);
+    sunlight.addColorStop(0,'#fff6ca');sunlight.addColorStop(.65,'#efbd76');sunlight.addColorStop(1,'#c98245');
+    circle(ctx,x,y,sun);ctx.fillStyle=sunlight;ctx.fill();
+    const sunSurface=bodyImage('sun',physicalSize(s,sun),[0,0,1],time*.0000018,0);
+    if(sunSurface)ctx.drawImage(sunSurface,x-sun,y-sun,sun*2,sun*2);
+    ring(ctx,x,y,orbit,'#d6cab555');
+    ring(ctx,x,y,orbit*.88,'#d6cab51b');
+    const seasonRing=orbit+m*.086;
+    for(let i=0;i<180;i++){
+      const section=i/45, from=Math.floor(section), to=(from+1)%4;
+      const t=section-from;
+      const first=Number.parseInt(colors[from].slice(1),16), second=Number.parseInt(colors[to].slice(1),16);
+      const rgb=[16,8,0].map(shift=>Math.round(((first>>shift)&255)*(1-t)+((second>>shift)&255)*t));
+      const start=i/180*tau-Math.PI/2;
+      ctx.beginPath();ctx.arc(x,y,seasonRing,start,start+tau/179);
+      ctx.strokeStyle='rgb('+rgb.join(',')+')';
+      ctx.lineWidth=3;ctx.stroke();
+    }
+    ctx.lineWidth=1;
+    for(let i=0;i<100;i++){
+      const a=i/100*tau-Math.PI/2;
+      ctx.beginPath();
+      ctx.moveTo(x+Math.cos(a)*(orbit+4),y+Math.sin(a)*(orbit+4));
+      ctx.lineTo(x+Math.cos(a)*(orbit+(i%5===0?10:7)),y+Math.sin(a)*(orbit+(i%5===0?10:7)));
+      ctx.strokeStyle=i%5===0?'#cbcbb274':'#cbcbb235';
+      ctx.stroke();
+    }
+    for(let i=0;i<8;i++){
+      const a=i/8*tau-Math.PI/2;
+      const primary=i%2===0;
+      const shown=level===8||(level===4&&primary)||(level===2&&(i===2||i===6));
+      if(shown){
+        point(ctx,x+seasonRing*Math.cos(a),y+seasonRing*Math.sin(a),primary?5:3,primary?colors[i/2]:'#e4ddc6');
+        if(primary||level===8){
+          ctx.font=Math.max(9,Math.round(m*(primary?.026:.022)))+'px Georgia';
+          ctx.textAlign='center';ctx.textBaseline='middle';
+          ctx.fillStyle=primary?colors[i/2]:'#e1d8cc';
+          const textX=x+(seasonRing+m*.050)*Math.cos(a);
+          const textY=y+(seasonRing+m*.055)*Math.sin(a);
+          ctx.fillText(detailedNames[i],textX,textY);
+        }
+      }
+    }
+    orbitMarker('sun',s,orbit,phase);
+    point(ctx,x+seasonRing*Math.cos(phase),y+seasonRing*Math.sin(phase),5,'#fff9e6');
+  }
+
+  function tick(value){return String(value%1000).padStart(3,'0');}
+  function moonPhase(value){
+    const v=value%1000;
+    if(v<=10||v>=990)return 'Nieuwe maan';
+    if(v<250)return 'Wassende sikkel';
+    if(v===250)return 'Eerste kwartier';
+    if(v<490)return 'Wassende maan';
+    if(v<=510)return 'Volle maan';
+    if(v<750)return 'Afnemende maan';
+    if(v===750)return 'Laatste kwartier';
+    return 'Afnemende sikkel';
+  }
+
+  function update(key,value){
+    values[key]=value;
+    if(key==='earth'){
+      const local=tick(value+500);
+      byId('earth-local').value=local;
+      const noon=value%1000===0, midnight=value===500;
+      byId('earth-status').textContent=noon?'Zonnemiddag':midnight?'Zonnemiddernacht':value<500?'Noon → Midnight':'Midnight → Noon';
+      sliders.earth.setAttribute('aria-valuetext','Earth Local '+local);
+    }
+    if(key==='moon'){
+      byId('moon-tick').value=tick(value);
+      byId('moon-phase').value=moonPhase(value);
+      byId('moon-angle').textContent=((value%1000)*.36).toFixed(1)+'°';
+      sliders.moon.setAttribute('aria-valuetext',tick(value)+', '+moonPhase(value));
+    }
+    if(key==='sun'){
+      const section=(value%1000)/250, from=Math.floor(section),to=(from+1)%4;
+      const next=Math.round((section-from)*1000),prev=1000-next;
+      byId('sun-tick').value=tick(value);
+      byId('orbit-angle').textContent=((value%1000)*.36).toFixed(1)+'°';
+      byId('season-name').value=prev===next?names[from]+' / '+names[to]:names[prev>next?from:to];
+      const weights=next===0?names[from]+' 1,000':names[from]+' '+prev+' · '+names[to]+' '+next;
+      byId('season-weights').textContent=weights;
+      sliders.sun.setAttribute('aria-valuetext',tick(value)+', '+weights);
+    }
+    requestDraw(key);
+  }
+
+  function draw(time){
+    raf=0;
+    const step=previousFrame===null?0:Math.min(80,Math.max(0,time-previousFrame));
+    previousFrame=time;
+    const animate=!reduceMotion.matches&&!document.hidden&&visible.size>0;
+    if(animate)ambientTime+=step;
+    if(animate&&time-lastAmbientPaint>=32){
+      lastAmbientPaint=time;
+      for(const key of visible)dirty.add(key);
+    }
+    if(playing){
+      const value=(startValue+Math.floor((time-started)/17))%1000;
+      sliders[playing].value=value;
+      update(playing,value);
+    }
+    if(dirty.has('earth')){
+      drawEarth(surfaces.earth,values.earth,ambientTime);
+      surfaces.earth.canvas.parentElement.setAttribute('data-ready','');
+    }
+    if(dirty.has('moon'))drawMoon(surfaces.moon,values.moon,ambientTime);
+    if(dirty.has('sun'))drawSun(surfaces.sun,values.sun,ambientTime);
+    dirty.clear();
+    if(settling){
+      const {key,from,to,start}=settling;
+      const elapsed=Math.min(1,Math.max(0,(time-start)/165));
+      applyValue(key,Math.round(from+(to-from)*(1-(1-elapsed)**3)));
+      if(elapsed===1)settling=null;
+    }
+    if(playing||settling||animate)requestFrame();
+    else previousFrame=null;
+  }
+
+  function requestFrame(){if(!raf)raf=requestAnimationFrame(draw);}
+  function requestDraw(key){dirty.add(key);requestFrame();}
+
+  function stop(){
+    if(!playing)return;
+    const button=document.querySelector('[data-play="'+playing+'"]');
+    button.textContent='▶';
+    button.setAttribute('aria-label','Play '+playing+' illustration');
+    playing=null;
+  }
+
+  for(const key of ['earth','moon','sun']) surfaces[key]=setup(key);
+  for(const key of ['earth','moon','sun']){
+    sliders[key]=byId(key+'-slider');
+    sliders[key].addEventListener('input',()=>{
+      stop();
+      settling=null;
+      update(key,Number(sliders[key].value));
+    });
+    update(key,values[key]);
+  }
+  for(const button of document.querySelectorAll('[data-play]')){
+    button.addEventListener('click',()=>{
+      const key=button.dataset.play, wasPlaying=playing===key;
+      stop();
+      settling=null;
+      if(wasPlaying)return;
+      playing=key;
+      started=performance.now();
+      startValue=values[key];
+      button.textContent='Ⅱ';
+      button.setAttribute('aria-label','Pause '+key+' illustration');
+      requestFrame();
+    });
+  }
+  for(const button of document.querySelectorAll('[data-level]')){
+    button.addEventListener('click',()=>{
+      level=Number(button.dataset.level);
+      for(const option of document.querySelectorAll('[data-level]')) option.setAttribute('aria-pressed',String(option===button));
+      byId('season-legend').hidden=level!==8;
+      requestDraw('sun');
+    });
+  }
+  for(const name of detailedNames){
+    const option=document.createElement('li');
+    option.textContent=name;
+    byId('season-legend').append(option);
+  }
+
+  function applyValue(key,value){
+    sliders[key].value=value;
+    update(key,value);
+  }
+
+  for(const figure of document.querySelectorAll('[data-scene]')){
+    const key=figure.dataset.scene;
+    let drag=null;
+    figure.addEventListener('pointerdown',event=>{
+      if(!event.isPrimary||event.button!==0)return;
+      stop();
+      settling=null;
+      const bounds=figure.getBoundingClientRect();
+      const knob=event.target===byId(key+'-handle');
+      const center={x:bounds.left+bounds.width/2,y:bounds.top+bounds.height/2};
+      const angle=pointerAngle(event,center);
+      drag={x:event.clientX,start:values[key],width:bounds.width,pointer:event.pointerId,knob,center,angle,travel:0};
+      figure.setPointerCapture(event.pointerId);
+      figure.classList.add('dragging');
+    });
+    function pointerAngle(event,center){
+      return Math.atan2(event.clientY-center.y,event.clientX-center.x);
+    }
+    figure.addEventListener('pointermove',event=>{
+      if(!drag||event.pointerId!==drag.pointer)return;
+      let next;
+      if(drag.knob){
+        const angle=pointerAngle(event,drag.center), delta=angle-drag.angle;
+        if(Math.hypot(event.clientX-drag.center.x,event.clientY-drag.center.y)<16)return;
+        drag.travel+=Math.atan2(Math.sin(delta),Math.cos(delta));
+        drag.angle=angle;
+        next=Math.round(drag.start+drag.travel/tau*1000);
+        next=((next%1000)+1000)%1000;
+      }else{
+        const range=key==='earth'?1000:650;
+        next=Math.round(drag.start+(event.clientX-drag.x)*range/drag.width);
+        next=key==='earth'?((next%1000)+1000)%1000:Math.min(1000,Math.max(0,next));
+      }
+      applyValue(key,next);
+    });
+    function endDrag(event){
+      if(!drag||event.pointerId!==drag.pointer)return;
+      figure.classList.remove('dragging');
+      if(key==='moon'&&event.type==='pointerup'){
+        const from=values.moon,to=Math.round(from/250)*250;
+        if(Math.abs(to-from)<=15&&from!==to){
+          if(reduceMotion.matches)applyValue(key,to);
+          else{
+            settling={key,from,to,start:performance.now()};
+            requestFrame();
+          }
+        }
+      }
+      drag=null;
+    }
+    figure.addEventListener('pointerup',endDrag);
+    figure.addEventListener('pointercancel',endDrag);
+    figure.addEventListener('lostpointercapture',endDrag);
+  }
+
+  reduceMotion.addEventListener('change',()=>{
+    if(reduceMotion.matches){
+      stop();
+      if(settling)applyValue(settling.key,settling.to);
+      settling=null;
+    }
+  });
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const key=entry.target.dataset.scene;
+      if(entry.isIntersecting){visible.add(key);gpu?.prepare(key);}
+      else visible.delete(key);
+    }
+    requestFrame();
+  },{rootMargin:'120px 0px',threshold:0.03});
+  for(const figure of document.querySelectorAll('[data-scene]'))observer.observe(figure);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)stop();
+    else requestFrame();
+  });
+})();
+</script>
+</body>
+</html>
