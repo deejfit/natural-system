@@ -10,16 +10,17 @@ The cycle and the reference frame are part of the reading. For example, `Earth L
 
 ## Earth
 
-Earth Local follows apparent solar time. The web demo estimates it from UTC minutes, the equation of time and east-positive longitude:
+Earth Local follows apparent solar time. The browser and ReTime evaluate the same apparent solar model. They treat the device’s UTC as UT1, apply the same approximate ΔT for the Sun, and use the apparent solar hour angle at the chosen longitude:
 
 ```text
-solar_minutes = (utc_minutes + equation_of_time_minutes + 4 × longitude_degrees) mod 1440
-pulse_index   = floor(solar_minutes × 1000000 / 1440)
+hour_angle = apparent_greenwich_sidereal_angle + longitude_east - sun_apparent_right_ascension
+ticks      = ((hour_angle + 180°) mod 360°) × 1000 / 360°
+pulse_index = floor(ticks × 1000)
 ```
 
 Use a nonnegative modulo. The civil comparison on the site uses the visitor’s device timezone, including its current UTC offset. The Local solar reading follows the selected city or longitude.
 
-Earth Universal uses the same calculation at a shared meridian. The web demo uses the March 2026 equinox at minute precision, `2026-03-20T14:46:00Z`, to estimate the longitude experiencing apparent solar midnight at that instant. The demo gives about 140.35° east. Its result illustrates the reference convention. The paper preserves earlier design discussions, including the 2027 proposal.
+Earth Universal uses the same calculation at the provisional reference meridian shared with ReTime. The model predicts the **March 2027 equinox** at `2027-03-20T20:23:31.030Z` and places apparent solar midnight at approximately `55.977699° E` at that instant. The prediction is a property of the model. The March 2026 start of the Season count is a separate reference.
 
 ## Moon Universal
 
