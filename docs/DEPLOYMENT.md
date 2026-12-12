@@ -17,6 +17,6 @@ The English domain serves English at the root. The Dutch domain serves Dutch at 
 
 Point both domains to the Coolify server with the required DNS records. Only add an AAAA record if the server accepts the deployment over IPv6. Leave DNS and TLS service to Coolify’s proxy after verifying the records. The deployment should be started after the domains resolve to the intended server.
 
-After deployment, check both roots, `/healthz`, `/docs/Reinventing-Time-EN.md`, the Earth Local city picker, and the Moon and Season controls.
+After deployment, check both roots, `/healthz`, `/paper/`, the Earth Local city picker, and the Moon and Season controls.
 
 [Coolify Dockerfile documentation](https://coolify.io/docs/applications/builds/dockerfile)

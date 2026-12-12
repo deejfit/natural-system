@@ -44,7 +44,7 @@ From the repository root:
 python3 -m http.server 8000 --directory website
 ```
 
-Open [the English site](http://localhost:8000/) or [the Dutch site](http://localhost:8000/nl/). The paper lives in `docs/`. The Docker image serves it at `/docs/Reinventing-Time-EN.md`. The built-in city search uses local data from the site and requires no location permission.
+Open [the English site](http://localhost:8000/) or [the Dutch site](http://localhost:8000/nl/). The paper is published at `/paper/`, with its Markdown source in `docs/`. The built-in city search uses local data from the site and requires no location permission.
 
 See [Coolify deployment](docs/DEPLOYMENT.md) for the Dockerfile and domain settings.
 

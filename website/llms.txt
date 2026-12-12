@@ -3,7 +3,7 @@
 > An independent open standard in development for reading time through astronomical cycles.
 
 - [Draft specification](/docs/SPEC.md)
-- [Design paper by David Jupijn](/docs/Reinventing-Time-EN.md)
+- [Design paper by David Jupijn](/paper/)
 - [Interactive website](https://naturalsystem.org/)
 - [Public source repository](https://github.com/deejfit/natural-system)
 
