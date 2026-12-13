@@ -2,11 +2,21 @@
 
 Status: working draft. This document describes the core concepts used by the public browser demo. It can change as the standard develops.
 
+Accepted decisions, design principles, research concepts, and unresolved questions are recorded in [Design decisions](DECISIONS.md). This specification does not adopt the research concepts there. Rhythm, Personal Seasons, Resonance, and Personal Signatures have no formulas here.
+
 ## Representation
 
 A cycle position is written as `TTT,PPP`, with three Tick digits and three Pulse digits. A Turn contains 1,000 Ticks and a Tick contains 1,000 Pulses. Readings wrap from `999,999` to `000,000`. The comma is a separator in this notation.
 
 The cycle and the reference frame are part of the reading. For example, `Earth Local 500,000` means apparent solar noon at the chosen longitude. A globally unique timestamp format is a separate open design question.
+
+The `000`–`999` Tick scale is a position in an astronomical cycle. It is not a scale of human development.
+
+## Calendar scope
+
+**Accepted decision.** Natural System has no week. The calendar does not include seven-day weeks, fixed-length weeks of any other duration, weekday names, weekends, working days and non-working days as calendar classifications, predetermined rest days, or collective schedules of activity and recovery imposed by the calendar. It also does not include an artificial recurring subdivision of a Moon without a demonstrated natural foundation.
+
+No replacement unit is defined. People and organizations may keep their own recurring schedules and shared appointments outside this calendar. The full statement, together with the accepted design principles, is in [Design decisions](DECISIONS.md).
 
 ## Earth
 
@@ -37,6 +47,8 @@ The illustrative website labels `490–510` as Full moon and `990–010` as New 
 
 ## Sun and Season
 
-A solar Orbit starts at the March equinox. The Northern Hemisphere Season model starts with Awakening, followed by Blooming, Release and Rest. The South uses the opposite phase on the same circle. The browser has two, four and eight reference points. Its season scene uses illustrative linear blending between adjacent phases.
+A solar Orbit starts at the March equinox. The Northern Hemisphere Season model starts with Awakening, followed by Blooming, Release and Rest. The South uses the opposite phase on the same circle. The browser has two, four and eight reference points on this solar circle. Its season scene uses illustrative linear blending between adjacent phases.
+
+This Season model reads the solar year. Personal Seasons in the design decisions are a separate research concept and are not part of this model.
 
 Geographic direction conventions and the normative precision of the reference calculation are still in development.

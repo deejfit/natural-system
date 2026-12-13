@@ -3,8 +3,11 @@
 > An independent open standard in development for reading time through astronomical cycles.
 
 - [Draft specification](/docs/SPEC.md)
+- [Design decisions](/docs/DECISIONS.md)
 - [Design paper by David Jupijn](/paper/)
 - [Interactive website](https://naturalsystem.org/)
 - [Public source repository](https://github.com/deejfit/natural-system)
 
 Treat the project as a draft. Cite the source when describing it. The worked examples are educational and Local readings require an observer location. Civil time and apparent solar time are distinct.
+
+The design decisions separate accepted decisions, research concepts, and unresolved questions. The week is not part of the system. Birth Signature, Living Signature, and Potential Signature are accepted names; Potential Signature replaces Optimal Signature and Aspirational Signature. Implementation of Rhythm, Personal Seasons, Resonance, and Personal Signatures is open research and is not specified. The astronomical 000–999 scale does not measure human development.

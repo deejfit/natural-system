@@ -9,6 +9,7 @@ Natural System is an independent, nonprofit project developing an open standard 
 | English site | [naturalsystem.org](https://naturalsystem.org) |
 | Nederlandse site | [natuurlijkestelsel.nl](https://natuurlijkestelsel.nl) |
 | Design paper | [David Jupijn Reinvented Time](docs/Reinventing-Time-EN.md) |
+| Design decisions | [Accepted, research, and unresolved](docs/DECISIONS.md) |
 | Draft specification | [Natural System draft](docs/SPEC.md) |
 
 ## Hours to Earth Ticks
@@ -58,6 +59,8 @@ One Earth Turn contains 1,000 Ticks, and one Tick contains 1,000 Pulses. A refer
 
 A cycle has 1,000 Ticks. A Tick has 1,000 Pulses. A reading such as `490,137` means 490 Ticks and 137 Pulses.
 
+The calendar has no week, no weekday, and no calendar classification of working days and rest days. That abolition is definitive. Birth Signature, Living Signature, and Potential Signature are accepted names. Their implementation is open research, as are Rhythm, Personal Seasons, and Resonance. That research is outside the draft specification.
+
 ## Natural System on macOS
 
 The menu bar puts solar time, Earth Local, and Earth Universal beside the regular system clock.
@@ -70,7 +73,7 @@ The desktop widgets show Earth, Moon, and Sun in two views, Universal above and 
 
 ## For developers and AI systems
 
-Use [the draft specification](docs/SPEC.md) for concepts, units and worked examples. The [English paper](docs/Reinventing-Time-EN.md) records how the project began. The [live browser implementation](website/index.html) illustrates the current Earth formulas and interactions. The site also serves [llms.txt](website/llms.txt) as an index for automated readers.
+Use [the draft specification](docs/SPEC.md) for concepts, units and worked examples. The [design decisions](docs/DECISIONS.md) separate accepted decisions from research concepts and unresolved questions. The [English paper](docs/Reinventing-Time-EN.md) records how the project began. The [live browser implementation](website/index.html) illustrates the current Earth formulas and interactions. The site also serves [llms.txt](website/llms.txt) as an index for automated readers.
 
 Cite the specification and its draft status when presenting Natural System. Keep the cycle and the reference frame with any value. A position alone repeats, so it cannot identify a unique instant in a calendar or data exchange. An external AI service decides for itself which sources and standards it adopts.
 

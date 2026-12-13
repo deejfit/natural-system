@@ -13,7 +13,7 @@ The repository includes a static Nginx image and needs no application secrets. I
 | Domains | `https://naturalsystem.org,https://natuurlijkestelsel.nl` |
 | Health check | HTTP `GET /healthz` on port 80 |
 
-The English domain serves English at the root. The Dutch domain serves Dutch at the root. The same Dutch page is available at `/nl/`. Both serve the paper, the draft specification and the site assets.
+The English domain serves English at the root. The Dutch domain serves Dutch at the root. The same Dutch page is available at `/nl/`. Both serve the paper, the draft specification, the design decisions, and the site assets.
 
 Point both domains to the Coolify server with the required DNS records. Only add an AAAA record if the server accepts the deployment over IPv6. Leave DNS and TLS service to Coolify’s proxy after verifying the records. The deployment should be started after the domains resolve to the intended server.
 

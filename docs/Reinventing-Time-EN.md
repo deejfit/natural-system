@@ -5,6 +5,8 @@
 **David Jupijn**  
 11 December 2026
 
+*This paper is the origin account. Later design decisions, including the abolition of the week, are recorded in [Design decisions](DECISIONS.md). The draft specification is [SPEC.md](SPEC.md).*
+
 I wanted to make an app that would let me live in rhythm with the Moon. As I worked on the design, more questions came up. What exactly is a month? When does a day begin? Why do we divide it into hours and minutes? And what happens if, at every step, you go back to the motion behind the choice you’re making?
 
 Those questions were the beginning of Natural System.
