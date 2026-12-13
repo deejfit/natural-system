@@ -11,6 +11,44 @@ Natural System is an independent, nonprofit project developing an open standard 
 | Design paper | [David Jupijn Reinvented Time](docs/Reinventing-Time-EN.md) |
 | Draft specification | [Natural System draft](docs/SPEC.md) |
 
+## Hours to Earth Ticks
+
+One Earth Turn contains 1,000 Ticks, and one Tick contains 1,000 Pulses. A reference Turn is exactly 24 hours. The table shows elapsed time from the start of a reference Turn. A live Earth Local value follows the apparent sun and depends on location and moment.
+
+<details>
+<summary>Show all 24 hours</summary>
+
+| Elapsed time | Earth position (TTT,PPP) |
+|---|---|
+| 00:00 | 000,000 |
+| 01:00 | 041,666 |
+| 02:00 | 083,333 |
+| 03:00 | 125,000 |
+| 04:00 | 166,666 |
+| 05:00 | 208,333 |
+| 06:00 | 250,000 |
+| 07:00 | 291,666 |
+| 08:00 | 333,333 |
+| 09:00 | 375,000 |
+| 10:00 | 416,666 |
+| 11:00 | 458,333 |
+| 12:00 | 500,000 |
+| 13:00 | 541,666 |
+| 14:00 | 583,333 |
+| 15:00 | 625,000 |
+| 16:00 | 666,666 |
+| 17:00 | 708,333 |
+| 18:00 | 750,000 |
+| 19:00 | 791,666 |
+| 20:00 | 833,333 |
+| 21:00 | 875,000 |
+| 22:00 | 916,666 |
+| 23:00 | 958,333 |
+
+</details>
+
+24:00 is the start of the next Turn and is shown again as `000,000`.
+
 ## What it does
 
 - **Earth Local** reads apparent solar time at the observer’s longitude. Solar midnight is `000` and solar noon is `500`.
