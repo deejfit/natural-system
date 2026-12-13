@@ -85,7 +85,7 @@ From the repository root:
 python3 -m http.server 8000 --directory website
 ```
 
-Open [the English site](http://localhost:8000/) or [the Dutch site](http://localhost:8000/nl/). The paper is published at `/paper/`, with its Markdown source in `docs/`. The built-in city search uses local data from the site and requires no location permission.
+Open [the English site](http://localhost:8000/) or [the Dutch site](http://localhost:8000/nl/). The paper is published at `/paper/`, with its Markdown source in `docs/`. The built-in city search uses local data from the site and requires no location permission. This static server does not read `.env`, so Umami stays off. The container enables it when `UMAMI_WEBSITE_ID` is set; see [Coolify deployment](docs/DEPLOYMENT.md).
 
 See [Coolify deployment](docs/DEPLOYMENT.md) for the Dockerfile and domain settings.
 
