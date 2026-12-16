@@ -99,7 +99,7 @@ I still need to know where another person is if I want to meet them in a part of
 
 Universal raised a simple question. Where does the system begin?
 
-I chose March 2026 as the origin of Earth Universal, with the shared reference instant fixed at `2026-03-20T14:46:00Z`. At that moment, Universal is at `000`. The meridian experiencing apparent solar midnight at that instant becomes the prime meridian of the geographic system.
+I chose March 2026 as the origin of Earth Universal, with the shared reference instant fixed at `2026-03-20T14:45:57.449Z`. At that moment, Universal is at `000`. The meridian experiencing apparent solar midnight at that instant becomes the prime meridian of the geographic system.
 
 I cared about that connection. The origins of time and geographic position within NS belong together. When you’re designing a system from scratch, its parts can grow out of the same idea.
 

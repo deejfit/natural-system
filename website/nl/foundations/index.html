@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1017">
+<meta name="description" content="De maart-equinox van 2026, de referentiemeridiaan, en de dichtstbijzijnde nieuwe maan waarmee de cycli van Natural System beginnen.">
+<link rel="canonical" href="https://natuurlijkestelsel.nl/nl/foundations/">
+<link rel="alternate" hreflang="nl" href="https://natuurlijkestelsel.nl/nl/foundations/">
+<link rel="alternate" hreflang="en" href="https://naturalsystem.org/foundations/">
+<link rel="stylesheet" href="/assets/foundations.css">
+<title>Astronomische fundamenten — Natural System</title>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="/nl/"><span class="mark" aria-hidden="true"></span>Natural System</a>
+  <nav aria-label="Fundamenten">
+    <a href="/nl/">Home</a>
+    <a href="/docs/ASTRONOMY.md">Specificatie</a>
+    <a href="/foundations/" lang="en" hreflang="en">EN</a>
+  </nav>
+</header>
+<main class="wrap">
+  <p class="kicker">Open standaard</p>
+  <h1>Astronomische fundamenten</h1>
+  <p class="lede">Drie oorsprongen, twee tijdstippen. Het zonnejaar en de gedeelde aardse dag beginnen samen. De maan begint bij de dichtstbijzijnde nieuwe maan.</p>
+  <p class="status" data-epoch-status hidden>De cijfers konden niet uit het epochebestand worden geladen.</p>
+  <section class="origins" aria-label="Oorsprongen">
+    <article class="panel">
+      <h2>Sun Orbit 0</h2>
+      <p>De maart-equinox. De schijnbare lengte van de zon gaat noordwaarts door nul.</p>
+      <time class="figure" data-epoch="sun">—</time>
+    </article>
+    <article class="panel">
+      <h2>Earth Turn 0</h2>
+      <p>Hetzelfde tijdstip. Earth Universal staat op 000 op de referentiemeridiaan.</p>
+      <span class="figure" data-epoch="meridian">—</span>
+    </article>
+    <article class="panel">
+      <h2>Moon 0</h2>
+      <p>De dichtstbijzijnde nieuwe maan. De schijnbare lengte van de maan haalt de zon in.</p>
+      <time class="figure" data-epoch="moon">—</time>
+    </article>
+  </section>
+  <figure class="timeline">
+    <figcaption>Niet op schaal</figcaption>
+    <div class="track">
+      <div class="event">
+        <strong>Moon 0</strong>
+        <span data-epoch="lead">—</span>
+        <time data-epoch="moon">—</time>
+      </div>
+      <div class="event">
+        <strong>Sun Orbit 0 · Earth Turn 0</strong>
+        <span>Eén gedeeld tijdstip</span>
+        <time data-epoch="sun">—</time>
+      </div>
+    </div>
+  </figure>
+  <section class="account">
+    <p>Sun Orbit 0 en Earth Turn 0 zijn het moment waarop de schijnbare geocentrische zon de equinox van de datum van zuid naar noord passeert. De referentiemeridiaan is de lengte waarop die zon in de onderste culminatie staat. In de browser is de meridiaan de lengte waarop Earth Universal <strong>000</strong> leest. Local op de tegenoverliggende meridiaan is het middaguur. Local en Universal verschillen alleen door de lengtegraad.</p>
+    <p>Moon 0 is dat tijdstip niet. Het is de nieuwe maan die dichter bij de equinox ligt dan de nieuwe manen van februari en april. Daarna volgt Moon Universal de schijnbare hoek van de zon naar de maan: nieuwe maan <strong>000</strong>, eerste kwartier <strong>250</strong>, volle maan <strong>500</strong>, laatste kwartier <strong>750</strong>.</p>
+    <p>De maanschijf op de homepage tekent die cyclus. Ze rekent geen maantheorie uit. De cijfers op deze pagina zijn de geverifieerde tijdstippen.</p>
+  </section>
+  <section class="details">
+    <details>
+      <summary>Formules</summary>
+      <p>Sun Orbit 0 en Earth Turn 0 zijn de noordwaartse nuldoorgang van de schijnbare geocentrische ecliptische lengte van de zon. Moon 0 is de stijgende nuldoorgang van de schijnbare geocentrische elongatie, en wel de doorgang die het dichtst bij de equinox ligt.</p>
+      <pre>λ_zon = 0, stijgend
+λ_maan − λ_zon = 0, stijgend
+meridiaan = ((12h − GAST + α_zon) mod 24h) × 15° oost</pre>
+      <p>GAST is de schijnbare sterrentijd van Greenwich op UT1. α is de schijnbare rechte klimming van de zon. De meridiaan van de browser is de lengte waarop de eigen reeks 000 leest op het aangenomen tijdstip: <span data-epoch="meridian">—</span>. De efemeride-meridiaan op dat tijdstip is <span data-epoch="ephemeris-meridian">—</span>. De browsermeridiaan ligt <span data-epoch="meridian-difference">—</span> oostelijker. Dat verschil houdt Earth Universal in de reeks precies op 000.</p>
+    </details>
+    <details>
+      <summary>Stelsels en tijdschalen</summary>
+      <p>De plaatsen zijn geocentrisch, niet topocentrisch. De nulpunten gebruiken schijnbare posities op de equinox van de datum. Lengte is positief naar het oosten. Hoeken liggen op een volle cirkel. Skyfield gebruikt precessie IAU 2006 en nutatie IAU 2000A. Swiss Ephemeris gebruikt de equinox van de datum, mét nutatie, en hetzelfde sterrentijdmodel van 1850 tot 2050.</p>
+      <p>Op de aangenomen equinox is de schijnbare zonnelengte <span data-epoch="apparent">—</span>. De geometrische lengte, zonder aberratie, is <span data-epoch="geometric">—</span>. Het aangenomen nulpunt is de schijnbare plaats.</p>
+      <table>
+        <caption>Juliaanse datums van Sun Orbit 0</caption>
+        <tbody>
+          <tr><th>UTC</th><td data-epoch="jd-utc">—</td></tr>
+          <tr><th>UT1</th><td data-epoch="jd-ut1">—</td></tr>
+          <tr><th>TT</th><td data-epoch="jd-tt">—</td></tr>
+          <tr><th>TDB</th><td data-epoch="jd-tdb">—</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Juliaanse datums van Moon 0</caption>
+        <tbody>
+          <tr><th>UTC</th><td data-epoch="moon-jd-utc">—</td></tr>
+          <tr><th>UT1</th><td data-epoch="moon-jd-ut1">—</td></tr>
+          <tr><th>TT</th><td data-epoch="moon-jd-tt">—</td></tr>
+          <tr><th>TDB</th><td data-epoch="moon-jd-tdb">—</td></tr>
+        </tbody>
+      </table>
+      <p>TAI−UTC is <span data-epoch="tai">—</span>. UT1−UTC is <span data-epoch="dut1">—</span>. De ΔT van de IERS is <span data-epoch="iers-delta">—</span>. Het polynoom van de browser geeft <span data-epoch="runtime-delta">—</span>, en dat ligt <span data-epoch="delta-gap">—</span> hoger. Dat polynoom blijft staan, want bijstellen zou elke live aflezing verschuiven.</p>
+    </details>
+    <details>
+      <summary>Bronnen en toleranties</summary>
+      <p>De primaire berekening is JPL DE440 via Skyfield, met de korte kernel omdat die de schijnbare plaats levert. De tweede berekening is de Swiss Ephemeris-compressie van JPL DE441. Beide stammen af van de ontwikkelingsefemeriden van JPL.</p>
+      <table>
+        <tbody>
+          <tr><th>DE440-equinox</th><td><time data-epoch="sun-ephemeris">—</time></td></tr>
+          <tr><th>Swiss-equinox</th><td><time data-epoch="sun-swiss">—</time></td></tr>
+          <tr><th>Verschil</th><td data-epoch="method-equinox">—</td></tr>
+          <tr><th>DE440 nieuwe maan</th><td><time data-epoch="moon-ephemeris">—</time></td></tr>
+          <tr><th>Swiss nieuwe maan</th><td><time data-epoch="moon-swiss">—</time></td></tr>
+          <tr><th>Verschil</th><td data-epoch="method-moon">—</td></tr>
+          <tr><th>Meridiaanrest</th><td data-epoch="method-meridian">—</td></tr>
+        </tbody>
+      </table>
+      <p>De methoden moesten binnen 2 seconden en 1 boogseconde overeenkomen. Dat doen ze. De gepubliceerde equinox verschoof omdat de DE440-wortel meer dan een halve seconde van het vorige tijdstip af lag, <time data-epoch="previous-sun">—</time>. De verschuiving is <span data-epoch="shift">—</span>. Afronden van de DE440-wortel op een milliseconde laat <span data-epoch="equinox-rounding">—</span> over op de equinox en <span data-epoch="moon-rounding">—</span> op de nieuwe maan. De vorige browsermeridiaan was <span data-epoch="previous-meridian">—</span>.</p>
+      <p>De cijfers op deze pagina komen uit <a href="/assets/epochs.json">epochs.json</a>. Het volledige verslag, de bestandssommen en de herhaalopdracht staan in <a href="/docs/ASTRONOMY.md">Astronomical foundations</a>. De browserreeks is <a href="/assets/earth-time.js">earth-time.js</a>.</p>
+    </details>
+    <details>
+      <summary>De browserreeks</summary>
+      <p>De reeks blijft het doorlopende zonnemodel in de browser. Haar eigen lengtenulpunt valt op <time data-epoch="series-root">—</time>, <span data-epoch="truncation">—</span> vóór Sun Orbit 0. Dat vroege nulpunt is de afbreekfout van de reeks. Het is niet de epoche.</p>
+      <p>Het nulpunt van de zonnebaan wordt gemeten vanaf de lengte op de aangenomen equinox. Turn- en baanindexen wikkelen die fase af, ook de indexen vóór de epoche. Ze zijn geen nieuw tijdstempelformaat. Het bereik van de reeks in de tests loopt van het begin van 2010 tot het einde van 2050.</p>
+    </details>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="/nl/"><span class="mark" aria-hidden="true"></span>Natural System</a>
+  <span>David Jupijn</span>
+</footer>
+<script src="/assets/foundations.js"></script>
+</body>
+</html>

@@ -117,7 +117,10 @@ footer .brand { color: var(--text); }
   .control { margin-top: 14px; }
   .about { gap: 17px; }
 }
-@media (max-width: 495px) { nav a[href="#sun"], nav a[href="#standard"] { display: none; } }
+@media (max-width: 495px) {
+  nav a[href="#sun"], nav a[href="#standard"] { display: none; }
+  header { min-height: 0; padding-block: 14px; row-gap: 8px; flex-wrap: wrap; }
+}
 @media (max-width: 345px) { nav { gap: 8px; } header .brand { font-size: .8rem; gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -236,7 +239,7 @@ footer .brand { color: var(--text); }
 <body id="top">
 <header class="wrap">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Natural System</a>
-  <nav aria-label="On this page"><a href="#earth">Earth</a><a href="#zones">Zones</a><a href="#moon">Moon</a><a href="#sun">Sun &amp; Season</a><a href="#standard">Open standard</a><a href="/nl/" lang="nl" hreflang="nl">NL</a></nav>
+  <nav aria-label="On this page"><a href="#earth">Earth</a><a href="#zones">Zones</a><a href="#moon">Moon</a><a href="/foundations/">Foundations</a><a href="#sun">Sun &amp; Season</a><a href="#standard">Open standard</a><a href="/nl/" lang="nl" hreflang="nl">NL</a></nav>
 </header>
 <main class="wrap">
 <section class="live-clock" aria-label="Natural System live time">
@@ -446,7 +449,7 @@ footer .brand { color: var(--text); }
     <h2 id="standard-title">Open to<br>everyone.</h2>
     <div>
       <p>Natural System is an independent, nonprofit project developing an open standard and open-source software that anyone can use and build on. It began with a moon calendar and grew into ReTime, the first app built around the system.</p>
-      <p><a href="/paper/">Read the paper</a> · <a href="https://github.com/deejfit/natural-system">View the source</a></p>
+      <p><a href="/paper/">Read the paper</a> · <a href="/foundations/">Astronomical foundations</a> · <a href="https://github.com/deejfit/natural-system">View the source</a></p>
       <p>Each cycle has 1,000 Ticks. Each Tick has 1,000 Pulses. Local helps you read a cycle from where you are. Universal gives you a shared reference for a moment.</p>
     </div>
   </section>

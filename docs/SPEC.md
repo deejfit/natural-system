@@ -30,7 +30,7 @@ pulse_index = floor(ticks × 1000)
 
 Use a nonnegative modulo. The civil comparison on the site uses the visitor’s device timezone, including its current UTC offset. The Local solar reading follows the selected city or longitude.
 
-Earth Universal uses the fixed **March 2026 origin**, `2026-03-20T14:46:00.000Z`. At that instant it reads `000,000`. The apparent solar model places the reference meridian at approximately `140.356581° E`, where apparent solar midnight occurs at the origin. Implementations must use this same fixed instant and solar model, rather than independently predicting a different equinox instant. The Season count also starts in March 2026. A 2027 Universal origin is superseded and must not be used.
+Earth Universal uses the fixed **March 2026 origin**, `2026-03-20T14:45:57.449000Z`. At that instant it reads `000,000`. This is a precision correction of the same equinox. The browser series places the reference meridian at `140.367213° E`, the longitude where that series reads apparent solar midnight at the origin. Implementations must use this fixed instant and the same solar model, rather than independently predicting a different equinox instant or solving the series for its own longitude root. The Season count also starts at this instant. A 2027 Universal origin is superseded and must not be used. The ephemeris solution, the Julian Dates, and the difference between the model meridian and the ephemeris meridian are in [Astronomical foundations](ASTRONOMY.md).
 
 ## Civil time
 
@@ -59,7 +59,7 @@ Implementations must not invent Natural System time zones to stand in for these 
 
 ## Moon Universal
 
-The position follows the directed difference in apparent ecliptic longitude between Moon and Sun. On the 1,000-Tick scale:
+The position follows the directed difference in apparent ecliptic longitude between Moon and Sun. Moon 0, the new moon nearest the March 2026 equinox, is `2026-03-19T01:23:28.727000Z`. On the 1,000-Tick scale:
 
 | Tick | Astronomical phase |
 |---|---|
@@ -76,4 +76,4 @@ A solar Orbit starts at the March equinox. The Northern Hemisphere Season model 
 
 This Season model reads the solar year. Personal Seasons in the design decisions are a separate research concept and are not part of this model.
 
-Geographic direction conventions and the normative precision of the reference calculation are still in development.
+The reference instants and the reference meridian are specified in [Astronomical foundations](ASTRONOMY.md). Geographic direction conventions, and a notation that combines the cycle counts into one timestamp, are still open.

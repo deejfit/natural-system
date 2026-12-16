@@ -3,12 +3,15 @@
 > An independent open standard in development for reading time through astronomical cycles.
 
 - [Draft specification](/docs/SPEC.md)
+- [Astronomical foundations](/docs/ASTRONOMY.md)
 - [Design decisions](/docs/DECISIONS.md)
 - [Design paper by David Jupijn](/paper/)
 - [Interactive website](https://naturalsystem.org/)
 - [Public source repository](https://github.com/deejfit/natural-system)
 
 Treat the project as a draft. Cite the source when describing it. The worked examples are educational and Local readings require an observer location. Civil time and apparent solar time are distinct.
+
+Sun Orbit 0 and Earth Turn 0 are `2026-03-20T14:45:57.449000Z`. Moon 0 is `2026-03-19T01:23:28.727000Z`. Those instants, the reference meridian, and the ephemeris comparison are in the astronomical foundations. The homepage Moon slider is an illustration and does not evaluate a lunar theory.
 
 Natural System does not use civil time zones. Earth Universal is one shared moment. Earth Local is apparent solar time at a longitude and changes continuously with that longitude. IANA time-zone rules are for interoperability with civil clocks, not part of the reading. Geographic regions, UTC offsets, abbreviations, and database names are different counts. The draft specification records them from IANA release 2026f.
 

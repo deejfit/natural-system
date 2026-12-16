@@ -117,7 +117,10 @@ footer .brand { color: var(--text); }
   .control { margin-top: 14px; }
   .about { gap: 17px; }
 }
-@media (max-width: 495px) { nav a[href="#sun"], nav a[href="#standard"] { display: none; } }
+@media (max-width: 495px) {
+  nav a[href="#sun"], nav a[href="#standard"] { display: none; }
+  header { min-height: 0; padding-block: 14px; row-gap: 8px; flex-wrap: wrap; }
+}
 @media (max-width: 345px) { nav { gap: 8px; } header .brand { font-size: .8rem; gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -236,7 +239,7 @@ footer .brand { color: var(--text); }
 <body id="top">
 <header class="wrap">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Natural System</a>
-  <nav aria-label="Op deze pagina"><a href="#earth">Aarde</a><a href="#zones">Tijdzones</a><a href="#moon">Maan</a><a href="#sun">Zon &amp; seizoen</a><a href="#standard">Open standaard</a><a href="https://naturalsystem.org/" lang="en" hreflang="en">EN</a></nav>
+  <nav aria-label="Op deze pagina"><a href="#earth">Aarde</a><a href="#zones">Tijdzones</a><a href="#moon">Maan</a><a href="/nl/foundations/">Fundamenten</a><a href="#sun">Zon &amp; seizoen</a><a href="#standard">Open standaard</a><a href="https://naturalsystem.org/" lang="en" hreflang="en">EN</a></nav>
 </header>
 <main class="wrap">
 <section class="live-clock" aria-label="Natural System live time">
@@ -446,7 +449,7 @@ footer .brand { color: var(--text); }
     <h2 id="standard-title">Open voor<br>iedereen.</h2>
     <div>
       <p>Natural System is een onafhankelijk project zonder winstoogmerk. Het ontwikkelt een open standaard en opensourcesoftware die iedereen mag gebruiken en uitbreiden. Het begon met een maankalender en groeide uit tot ReTime, de eerste app rond het systeem.</p>
-      <p><a href="/paper/">Lees de paper (EN)</a> · <a href="https://github.com/deejfit/natural-system">Bekijk de broncode</a></p>
+      <p><a href="/paper/">Lees de paper (EN)</a> · <a href="/nl/foundations/">Astronomische fundamenten</a> · <a href="https://github.com/deejfit/natural-system">Bekijk de broncode</a></p>
       <p>Iedere cyclus heeft 1.000 Ticks. Iedere Tick heeft 1.000 Pulses. Local toont een cyclus vanuit jouw plek. Universal geeft je een gedeelde referentie voor hetzelfde moment.</p>
     </div>
   </section>

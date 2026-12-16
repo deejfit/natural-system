@@ -2,7 +2,7 @@
 
 Status: working record. This document states what the project has accepted, what it is researching, and what remains unresolved. It defines no calculations and no application behaviour.
 
-The [draft specification](SPEC.md) remains the description of the Earth, Moon, and Sun readings used by the public browser demo. The [design paper](Reinventing-Time-EN.md) remains the origin account. Decisions already recorded there stay in force.
+The [draft specification](SPEC.md) remains the description of the Earth, Moon, and Sun readings used by the public browser demo. The [astronomical foundations](ASTRONOMY.md) record the epoch instants and the reference meridian. The [design paper](Reinventing-Time-EN.md) remains the origin account. Decisions already recorded there stay in force.
 
 ## How to read a label
 
@@ -32,15 +32,15 @@ These earlier decisions stay accepted. This record does not reopen them.
 
 - A cycle position is written `TTT,PPP`. A cycle contains 1,000 Ticks. A Tick contains 1,000 Pulses.
 - Earth Local follows apparent solar time. Solar midnight is `000`. Solar noon is `500`.
-- Earth Universal uses the fixed March 2026 origin, `2026-03-20T14:46:00.000Z`. A 2027 Universal origin is superseded and is not used.
-- Moon Universal follows the angle between the Moon and the Sun. New moon is `000`, first quarter `250`, full moon `500`, and last quarter `750`.
+- Earth Universal uses the fixed March 2026 origin, `2026-03-20T14:45:57.449000Z`. This is a precision correction of that same equinox, previously published as `2026-03-20T14:46:00.000000Z`. It is not a new origin. A 2027 Universal origin is superseded and is not used.
+- Moon Universal follows the angle between the Moon and the Sun. New moon is `000`, first quarter `250`, full moon `500`, and last quarter `750`. Moon 0 is the nearest new moon, `2026-03-19T01:23:28.727000Z`.
 - A solar Orbit starts at the March equinox. In the Northern Hemisphere the solar Season model is Awakening, Blooming, Release, and Rest. The Southern Hemisphere uses the opposite phase on the same circle.
 - Local is for living. Universal is for connecting. A reading keeps its cycle and its reference frame.
 - Natural System has no civil time zones. Earth Local changes continuously with longitude. Earth Universal is one shared reference. Civil-time rules stay outside the system, available only when interoperating with civil clocks.
 
 Solar Season in the specification is a reading of the year. Personal Seasons, below, are a separate research concept. Shared words do not merge the two.
 
-Items already left open stay open: a globally unique timestamp format, the notation that combines independent cycle counts, geographic direction conventions, and the normative precision of the reference calculation. The design paper’s working names for geographic position — Arcs, East Position, and North Position — are not accepted standards in this record.
+Items already left open stay open: a globally unique timestamp format, the notation that combines independent cycle counts, and geographic direction conventions. The March 2026 reference calculation is specified in [Astronomical foundations](ASTRONOMY.md). The design paper’s working names for geographic position — Arcs, East Position, and North Position — are not accepted standards in this record.
 
 ## Accepted decisions
 

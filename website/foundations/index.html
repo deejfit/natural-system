@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1017">
+<meta name="description" content="The March 2026 equinox, the reference meridian, and the nearest new moon that start the Natural System cycles.">
+<link rel="canonical" href="https://naturalsystem.org/foundations/">
+<link rel="alternate" hreflang="en" href="https://naturalsystem.org/foundations/">
+<link rel="alternate" hreflang="nl" href="https://natuurlijkestelsel.nl/nl/foundations/">
+<link rel="stylesheet" href="/assets/foundations.css">
+<title>Astronomical Foundations — Natural System</title>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Natural System</a>
+  <nav aria-label="Foundations">
+    <a href="/">Home</a>
+    <a href="/docs/ASTRONOMY.md">Specification</a>
+    <a href="/nl/foundations/" lang="nl" hreflang="nl">NL</a>
+  </nav>
+</header>
+<main class="wrap">
+  <p class="kicker">Open standard</p>
+  <h1>Astronomical Foundations</h1>
+  <p class="lede">Three origins, two instants. The solar year and the shared Earth day begin together. The Moon begins at the nearest new moon.</p>
+  <p class="status" data-epoch-status hidden>The figures could not be loaded from the epoch file.</p>
+  <section class="origins" aria-label="Origins">
+    <article class="panel">
+      <h2>Sun Orbit 0</h2>
+      <p>The March equinox. The Sun’s apparent longitude crosses zero, going north.</p>
+      <time class="figure" data-epoch="sun">—</time>
+    </article>
+    <article class="panel">
+      <h2>Earth Turn 0</h2>
+      <p>The same instant. Earth Universal reads 000 on the reference meridian.</p>
+      <span class="figure" data-epoch="meridian">—</span>
+    </article>
+    <article class="panel">
+      <h2>Moon 0</h2>
+      <p>The nearest new moon. The Moon’s apparent longitude catches the Sun.</p>
+      <time class="figure" data-epoch="moon">—</time>
+    </article>
+  </section>
+  <figure class="timeline">
+    <figcaption>Not to scale</figcaption>
+    <div class="track">
+      <div class="event">
+        <strong>Moon 0</strong>
+        <span data-epoch="lead">—</span>
+        <time data-epoch="moon">—</time>
+      </div>
+      <div class="event">
+        <strong>Sun Orbit 0 · Earth Turn 0</strong>
+        <span>One shared instant</span>
+        <time data-epoch="sun">—</time>
+      </div>
+    </div>
+  </figure>
+  <section class="account">
+    <p>Sun Orbit 0 and Earth Turn 0 are the moment the apparent geocentric Sun crosses the equinox of date from south to north. The reference meridian is the longitude where that Sun stands at the lower culmination. In the browser, the meridian is the longitude that makes Earth Universal read <strong>000</strong>. Local time at the opposite meridian is noon. Local and Universal differ only by longitude.</p>
+    <p>Moon 0 is not that instant. It is the new moon closer to the equinox than the February and April new moons. From there, Moon Universal follows the apparent angle from the Sun to the Moon: new moon <strong>000</strong>, first quarter <strong>250</strong>, full moon <strong>500</strong>, last quarter <strong>750</strong>.</p>
+    <p>The homepage Moon control draws that cycle. It does not compute a lunar theory. The numbers on this page are the verified instants.</p>
+  </section>
+  <section class="details">
+    <details>
+      <summary>Formulas</summary>
+      <p>Sun Orbit 0 and Earth Turn 0 are the northward root of the apparent geocentric ecliptic longitude of the Sun. Moon 0 is the increasing root of the apparent geocentric elongation, and it is the root nearest the equinox.</p>
+      <pre>λ_sun = 0, increasing
+λ_moon − λ_sun = 0, increasing
+meridian = ((12h − GAST + α_sun) mod 24h) × 15° east</pre>
+      <p>GAST is Greenwich apparent sidereal time at UT1. α is the apparent right ascension of the Sun. The browser meridian is the longitude at which its own series reads 000 at the adopted instant: <span data-epoch="meridian">—</span>. The ephemeris meridian at that instant is <span data-epoch="ephemeris-meridian">—</span>. The browser meridian lies <span data-epoch="meridian-difference">—</span> to the east. That offset keeps Earth Universal exactly 000 in the series.</p>
+    </details>
+    <details>
+      <summary>Frames and time scales</summary>
+      <p>The places are geocentric, not topocentric. The roots use apparent positions on the equinox of date. Longitude is positive east. Angles are wrapped to a full circle. Skyfield uses IAU 2006 precession and IAU 2000A nutation. Swiss Ephemeris uses the equinox of date with nutation, and the same sidereal-time model from 1850 to 2050.</p>
+      <p>At the adopted equinox the apparent solar longitude is <span data-epoch="apparent">—</span>. The geometric longitude, without aberration, is <span data-epoch="geometric">—</span>. The adopted root is the apparent place.</p>
+      <table>
+        <caption>Julian Dates of Sun Orbit 0</caption>
+        <tbody>
+          <tr><th>UTC</th><td data-epoch="jd-utc">—</td></tr>
+          <tr><th>UT1</th><td data-epoch="jd-ut1">—</td></tr>
+          <tr><th>TT</th><td data-epoch="jd-tt">—</td></tr>
+          <tr><th>TDB</th><td data-epoch="jd-tdb">—</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Julian Dates of Moon 0</caption>
+        <tbody>
+          <tr><th>UTC</th><td data-epoch="moon-jd-utc">—</td></tr>
+          <tr><th>UT1</th><td data-epoch="moon-jd-ut1">—</td></tr>
+          <tr><th>TT</th><td data-epoch="moon-jd-tt">—</td></tr>
+          <tr><th>TDB</th><td data-epoch="moon-jd-tdb">—</td></tr>
+        </tbody>
+      </table>
+      <p>TAI−UTC is <span data-epoch="tai">—</span>. UT1−UTC is <span data-epoch="dut1">—</span>. The IERS ΔT is <span data-epoch="iers-delta">—</span>. The browser polynomial gives <span data-epoch="runtime-delta">—</span>, which is <span data-epoch="delta-gap">—</span> higher. That polynomial is unchanged, because retuning it would move every live reading.</p>
+    </details>
+    <details>
+      <summary>Sources and tolerances</summary>
+      <p>The primary reduction is JPL DE440 through Skyfield, using the short kernel because it supplies the apparent place. The second reduction is the Swiss Ephemeris compression of JPL DE441. Both descend from JPL development ephemerides.</p>
+      <table>
+        <tbody>
+          <tr><th>DE440 equinox</th><td><time data-epoch="sun-ephemeris">—</time></td></tr>
+          <tr><th>Swiss equinox</th><td><time data-epoch="sun-swiss">—</time></td></tr>
+          <tr><th>Difference</th><td data-epoch="method-equinox">—</td></tr>
+          <tr><th>DE440 new moon</th><td><time data-epoch="moon-ephemeris">—</time></td></tr>
+          <tr><th>Swiss new moon</th><td><time data-epoch="moon-swiss">—</time></td></tr>
+          <tr><th>Difference</th><td data-epoch="method-moon">—</td></tr>
+          <tr><th>Meridian residual</th><td data-epoch="method-meridian">—</td></tr>
+        </tbody>
+      </table>
+      <p>The methods had to agree within 2 seconds and 1 arcsecond. They do. The published equinox moved only because the DE440 root was more than half a second from the previous instant, <time data-epoch="previous-sun">—</time>. The shift is <span data-epoch="shift">—</span>. Rounding the DE440 root to a millisecond leaves <span data-epoch="equinox-rounding">—</span> on the equinox and <span data-epoch="moon-rounding">—</span> on the new moon. The previous browser meridian was <span data-epoch="previous-meridian">—</span>.</p>
+      <p>The figures on this page are read from <a href="/assets/epochs.json">epochs.json</a>. The full account, file hashes, and rerun instructions are in <a href="/docs/ASTRONOMY.md">Astronomical foundations</a>. The browser series is <a href="/assets/earth-time.js">earth-time.js</a>.</p>
+    </details>
+    <details>
+      <summary>The browser series</summary>
+      <p>The series remains the continuous solar model in the browser. Its own longitude root is <time data-epoch="series-root">—</time>, which is <span data-epoch="truncation">—</span> earlier than Sun Orbit 0. That early root is the truncation of the series. It is not the epoch.</p>
+      <p>Sun-orbit zero is measured from the longitude at the adopted equinox. Turn and orbit indexes unwrap that phase, including indexes before the epoch. They are not a new timestamp. The supported range of the series in the tests is the start of 2010 through the end of 2050.</p>
+    </details>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Natural System</a>
+  <span>David Jupijn</span>
+</footer>
+<script src="/assets/foundations.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+{
+  "sunOrbit0": {
+    "role": "Sun Orbit 0 and Earth Turn 0",
+    "definition": "Apparent geocentric ecliptic longitude of the Sun on the equinox of date, crossing 0 degrees northward.",
+    "adoptedUtc": "2026-03-20T14:45:57.449000Z",
+    "ephemerisUtc": "2026-03-20T14:45:57.449123Z",
+    "swissUtc": "2026-03-20T14:45:57.447996Z",
+    "previousUtc": "2026-03-20T14:46:00.000000Z",
+    "shiftFromPreviousSeconds": -2.5508612394332886,
+    "differenceSeconds": 0.00012069940567016602,
+    "adoption": "precision-correction",
+    "julianDate": {
+      "UTC": 2461120.115248252,
+      "UT1": 2461120.11524891,
+      "TT": 2461120.116048993,
+      "TDB": 2461120.1160490112
+    }
+  },
+  "moon0": {
+    "role": "Moon 0",
+    "definition": "Apparent geocentric ecliptic longitude of the Moon minus the Sun equals 0, and this new moon is closer to Sun Orbit 0 than the neighboring new moons.",
+    "adoptedUtc": "2026-03-19T01:23:28.727000Z",
+    "ephemerisUtc": "2026-03-19T01:23:28.727222Z",
+    "swissUtc": "2026-03-19T01:23:28.726659Z",
+    "differenceSeconds": 0.00024139881134033203,
+    "adoption": "established",
+    "julianDate": {
+      "UTC": 2461118.557971377,
+      "UT1": 2461118.5579720554,
+      "TT": 2461118.558772118,
+      "TDB": 2461118.5587721365
+    },
+    "elongationOneSecondBefore": -0.00015015644925142624,
+    "elongationOneSecondAfter": 0.00015008540117378288,
+    "neighborsUtc": [
+      "2026-03-19T01:23:28.727Z",
+      "2026-04-17T11:51:48.238Z",
+      "2026-02-17T12:01:09.066Z",
+      "2026-05-16T20:01:02.798Z",
+      "2026-01-18T19:51:58.920Z"
+    ],
+    "neighborSeparationSeconds": [
+      -134548.7219005823,
+      2408750.788924098,
+      -2688288.3833795786,
+      4943705.349075794,
+      -5252038.529124856
+    ]
+  },
+  "meridian": {
+    "positive": "east",
+    "modelDegreesEast": 140.36721274376725,
+    "previousModelDegreesEast": 140.35658130141732,
+    "ephemerisDegreesEast": 140.36101439851564,
+    "differenceArcseconds": 22.31404290582759,
+    "swissDegreesEast": 140.36101436125935,
+    "methodDifferenceArcseconds": -0.0001341226266049489
+  },
+  "time": {
+    "taiMinusUtcSeconds": 37.0,
+    "dut1Seconds": 0.0568679964275276,
+    "iersDeltaTSeconds": 69.12713200357247,
+    "runtimeDeltaTSeconds": 75.20249282812495
+  },
+  "tolerances": {
+    "methodInstantSeconds": 2.0,
+    "methodMeridianArcseconds": 1.0,
+    "preservePublishedInstantWithinSeconds": 0.5
+  },
+  "ephemerides": {
+    "primary": {
+      "name": "JPL DE440",
+      "kernel": "de440s.bsp",
+      "coverage": "1849\u20132150 subset of DE440",
+      "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+      "library": "Skyfield 1.55",
+      "frame": "True ecliptic and equinox of date; IAU 2006 precession and IAU 2000A nutation"
+    },
+    "secondary": {
+      "name": "Swiss Ephemeris compressed JPL DE441",
+      "files": [
+        "sepl_18.se1",
+        "semo_18.se1"
+      ],
+      "sha256": {
+        "sepl_18.se1": "9f057b316b1890a7f9340d0bf92db96edbab4939dbcc54762b62f6a70a059eb0",
+        "semo_18.se1": "1ca07bd67c24374d77226180c20a4f9996cba013697894810518e7eb582ca4f7"
+      },
+      "library": "pyswisseph 2.10.03",
+      "frame": "Ecliptic and equinox of date, nutation included; IAU 2006/2000A sidereal time from 1850 to 2050"
+    },
+    "relationship": "DE440 and DE441 are both JPL development ephemerides. DE441 extends the lunar integration; over 2026 the planetary theories agree at the level checked here.",
+    "agreement": {
+      "equinoxSeconds": -0.0011265277862548828,
+      "moonSeconds": -0.0005632638931274414,
+      "meridianArcseconds": -0.0001341226266049489
+    }
+  },
+  "model": {
+    "file": "website/assets/earth-time.js",
+    "supportedRange": {
+      "start": "2010-01-01T00:00:00.000000Z",
+      "end": "2050-12-31T23:59:59.000000Z"
+    },
+    "seriesRootUtc": "2026-03-20T14:36:29.138230Z",
+    "truncationSeconds": 568.31077,
+    "truncation": "The embedded series reaches apparent longitude 0 earlier than this equinox. That root is a truncation of the series and is not Sun Orbit 0.",
+    "placesAtAdoptedEquinox": {
+      "de440ApparentSunDegrees": 359.9999999981942,
+      "de440AstrometricSunDegrees": 0.005717035562154507,
+      "de440GeometricSunDegrees": 0.005717363657333092,
+      "swissApparentSunDegrees": 1.17586542089664e-08,
+      "swissGeometricSunDegrees": 0.00571737722249738,
+      "modelApparentLongitudeDegrees": 0.006536222152135451
+    },
+    "deltaT": "The runtime polynomial is left unchanged. It sits several seconds above the IERS \u0394T at this date, and retuning it would move every live reading."
+  },
+  "conventions": {
+    "observer": "geocentric",
+    "topocentric": false,
+    "longitude": "positive east",
+    "angles": "[0, 360)",
+    "apparentVersusGeometric": "The adopted roots use apparent places. Geometric longitudes are recorded and are not the roots."
+  }
+}

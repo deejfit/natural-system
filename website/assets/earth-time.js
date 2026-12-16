@@ -54,9 +54,10 @@
     };
   }
 
-  // Fixed March 2026 origin agreed for Natural System.
-  // Keep this instant stable across implementations; do not re-solve it per model.
-  const equinox = Date.UTC(2026, 2, 20, 14, 46, 0);
+  // Adopted March 2026 equinox from website/assets/epochs.json.
+  // This is the verified instant, not the root of the series below.
+  // The meridian is the longitude at which this series reads Earth Universal 000.
+  const equinox = Date.UTC(2026, 2, 20, 14, 45, 57, 449);
   const reference = solarFrame(new Date(equinox));
   const universalMeridian = signedAngle(180 - reference.sidereal + reference.rightAscension);
 
