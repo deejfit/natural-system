@@ -59,7 +59,7 @@ Implementations must not invent Natural System time zones to stand in for these 
 
 ## Moon Universal
 
-The position follows the directed difference in apparent ecliptic longitude between Moon and Sun. Moon 0, the new moon nearest the March 2026 equinox, is `2026-03-19T01:23:28.727000Z`. On the 1,000-Tick scale:
+The position follows the directed difference in apparent ecliptic longitude between Moon and Sun. Moon 0, the new moon nearest the March 2026 equinox, is `2026-03-19T01:23:28.727000Z`. At that instant the apparent Moon is at the zenith over `0.993910° N, 160.397025° E`, and the Moon and the Sun share apparent ecliptic longitude `358.451385°`. On the 1,000-Tick scale:
 
 | Tick | Astronomical phase |
 |---|---|

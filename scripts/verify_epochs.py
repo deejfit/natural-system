@@ -293,6 +293,46 @@ def series_longitude_root():
     return start + timedelta(seconds=seconds)
 
 
+def moon_place_skyfield(ephemeris, jd_tt):
+    """Where the apparent Moon stands at the adopted new moon.
+
+    The zenith coordinates are the geocentric point on Earth where that
+    Moon is overhead. The ecliptic longitude is the longitude it shares
+    with the Sun.
+    """
+    moment = ephemeris.time(jd_tt)
+    apparent_moon = ephemeris.earth.at(moment).observe(ephemeris.moon).apparent()
+    apparent_sun = ephemeris.earth.at(moment).observe(ephemeris.sun).apparent()
+    moon_latitude, moon_longitude, _ = apparent_moon.frame_latlon(ephemeris.ecliptic)
+    _, sun_longitude, _ = apparent_sun.frame_latlon(ephemeris.ecliptic)
+    right_ascension, declination, _ = apparent_moon.radec(epoch='date')
+    return {
+        'eclipticLongitude': wrap360(moon_longitude.degrees),
+        'moonEclipticLatitude': moon_latitude.degrees,
+        'sunEclipticLongitude': wrap360(sun_longitude.degrees),
+        'zenithLatitude': declination.degrees,
+        'zenithLongitudeEast': signed_angle((right_ascension.hours - float(moment.gast)) * 15.0),
+    }
+
+
+def moon_place_swiss(ephemeris, jd_tt, ut1_jd):
+    swe = ephemeris.swe
+    equatorial = ephemeris.flags | swe.FLG_EQUATORIAL
+    moon_ecliptic, moon_flag = ephemeris._calc(jd_tt, swe.MOON, ephemeris.flags)
+    sun_ecliptic, sun_flag = ephemeris._calc(jd_tt, swe.SUN, ephemeris.flags)
+    moon_equator, equator_flag = ephemeris._calc(jd_tt, swe.MOON, equatorial)
+    if not (moon_flag & swe.FLG_SWIEPH and sun_flag & swe.FLG_SWIEPH and equator_flag & swe.FLG_SWIEPH):
+        raise RuntimeError('Swiss Ephemeris left the JPL-based files')
+    sidereal_hours = float(swe.sidtime(ut1_jd)) % 24.0
+    return {
+        'eclipticLongitude': wrap360(moon_ecliptic[0]),
+        'moonEclipticLatitude': moon_ecliptic[1],
+        'sunEclipticLongitude': wrap360(sun_ecliptic[0]),
+        'zenithLatitude': moon_equator[1],
+        'zenithLongitudeEast': signed_angle(moon_equator[0] - sidereal_hours * 15.0),
+    }
+
+
 def meridian_east(gast_hours, right_ascension_hours):
     longitude_hours = (12.0 - gast_hours + right_ascension_hours) % 24.0
     return signed_angle(longitude_hours * 15.0)
@@ -434,12 +474,20 @@ def main():
 
     before = sky.longitudes(float(adopted_moon.tt) - 1.0 / DAY_SECONDS)
     after = sky.longitudes(float(adopted_moon.tt) + 1.0 / DAY_SECONDS)
+    de_place = moon_place_skyfield(sky, float(adopted_moon.tt))
+    swiss_place = moon_place_swiss(swiss, float(adopted_moon.tt), float(adopted_moon.ut1))
+    place_arcseconds = max(
+        abs(de_place['zenithLongitudeEast'] - swiss_place['zenithLongitudeEast']),
+        abs(de_place['zenithLatitude'] - swiss_place['zenithLatitude']),
+        abs(signed_angle(de_place['eclipticLongitude'] - swiss_place['eclipticLongitude'])),
+    ) * 3600.0
 
     disagreement = (
         abs(equinox_seconds) > INSTANT_LIMIT_SECONDS
         or abs(moon_seconds) > INSTANT_LIMIT_SECONDS
         or abs(meridian_arcseconds) > MERIDIAN_LIMIT_ARCSECONDS
         or abs(meridian_beyond_rotation) > MERIDIAN_LIMIT_ARCSECONDS
+        or place_arcseconds > MERIDIAN_LIMIT_ARCSECONDS
     )
 
     import swisseph
@@ -513,6 +561,16 @@ def main():
             'differenceSeconds': seconds_between(sky_moon, adopted_moon),
             'adoption': 'established',
             'julianDate': {key: moon_scales[key] for key in ('UTC', 'UT1', 'TT', 'TDB')},
+            'place': {
+                'zenithLatitude': de_place['zenithLatitude'],
+                'zenithLongitudeEast': de_place['zenithLongitudeEast'],
+                'eclipticLongitude': de_place['eclipticLongitude'],
+                'moonEclipticLatitude': de_place['moonEclipticLatitude'],
+                'swissZenithLatitude': swiss_place['zenithLatitude'],
+                'swissZenithLongitudeEast': swiss_place['zenithLongitudeEast'],
+                'swissEclipticLongitude': swiss_place['eclipticLongitude'],
+                'differenceArcseconds': place_arcseconds,
+            },
             'elongationOneSecondBefore': before['elongation'],
             'elongationOneSecondAfter': after['elongation'],
             'neighborsUtc': [item['utc'] for item in sky_neighbors],

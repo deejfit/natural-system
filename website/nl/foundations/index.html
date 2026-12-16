@@ -40,6 +40,7 @@
       <h2>Moon 0</h2>
       <p>De dichtstbijzijnde nieuwe maan. De schijnbare lengte van de maan haalt de zon in.</p>
       <time class="figure" data-epoch="moon">—</time>
+      <span class="figure" data-epoch="moon-place">—</span>
     </article>
   </section>
   <figure class="timeline">
@@ -59,7 +60,7 @@
   </figure>
   <section class="account">
     <p>Sun Orbit 0 en Earth Turn 0 zijn het moment waarop de schijnbare geocentrische zon de equinox van de datum van zuid naar noord passeert. De referentiemeridiaan is de lengte waarop die zon in de onderste culminatie staat. In de browser is de meridiaan de lengte waarop Earth Universal <strong>000</strong> leest. Local op de tegenoverliggende meridiaan is het middaguur. Local en Universal verschillen alleen door de lengtegraad.</p>
-    <p>Moon 0 is dat tijdstip niet. Het is de nieuwe maan die dichter bij de equinox ligt dan de nieuwe manen van februari en april. Daarna volgt Moon Universal de schijnbare hoek van de zon naar de maan: nieuwe maan <strong>000</strong>, eerste kwartier <strong>250</strong>, volle maan <strong>500</strong>, laatste kwartier <strong>750</strong>.</p>
+    <p>Moon 0 is dat tijdstip niet. Het is de nieuwe maan die dichter bij de equinox ligt dan de nieuwe manen van februari en april. Op dat moment staat de maan in het zenit boven <span data-epoch="moon-place">—</span>. Daarna volgt Moon Universal de schijnbare hoek van de zon naar de maan: nieuwe maan <strong>000</strong>, eerste kwartier <strong>250</strong>, volle maan <strong>500</strong>, laatste kwartier <strong>750</strong>.</p>
     <p>De maanschijf op de homepage tekent die cyclus. Ze rekent geen maantheorie uit. De cijfers op deze pagina zijn de geverifieerde tijdstippen.</p>
   </section>
   <section class="details">
@@ -70,6 +71,7 @@
 λ_maan − λ_zon = 0, stijgend
 meridiaan = ((12h − GAST + α_zon) mod 24h) × 15° oost</pre>
       <p>GAST is de schijnbare sterrentijd van Greenwich op UT1. α is de schijnbare rechte klimming van de zon. De meridiaan van de browser is de lengte waarop de eigen reeks 000 leest op het aangenomen tijdstip: <span data-epoch="meridian">—</span>. De efemeride-meridiaan op dat tijdstip is <span data-epoch="ephemeris-meridian">—</span>. De browsermeridiaan ligt <span data-epoch="meridian-difference">—</span> oostelijker. Dat verschil houdt Earth Universal in de reeks precies op 000.</p>
+      <p>Op Moon 0 delen de maan en de zon de schijnbare ecliptische lengte <span data-epoch="moon-longitude">—</span>. De maan staat dan in het zenit boven <span data-epoch="moon-place">—</span>.</p>
     </details>
     <details>
       <summary>Stelsels en tijdschalen</summary>

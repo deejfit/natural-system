@@ -30,6 +30,10 @@
     return `${dutch ? text.replace('.', ',') : text}${suffix}`;
   }
 
+  function hemisphere(value, north, south) {
+    return number(Math.abs(value), 6, `° ${value >= 0 ? north : south}`);
+  }
+
   function circle(value) {
     let wrapped = value % 360;
     if (wrapped < 0) wrapped += 360;
@@ -86,7 +90,9 @@
         'equinox-rounding': number(Math.abs(sun.differenceSeconds) * 1000, 3, ' ms'),
         'moon-rounding': number(Math.abs(moon.differenceSeconds) * 1000, 3, ' ms'),
         shift: number(Math.abs(sun.shiftFromPreviousSeconds), 3, ' s'),
-        lead: number(leadDays, 2, dutch ? ' dagen eerder' : ' days earlier')
+        lead: number(leadDays, 2, dutch ? ' dagen eerder' : ' days earlier'),
+        'moon-place': `${hemisphere(moon.place.zenithLatitude, 'N', 'S')}, ${hemisphere(moon.place.zenithLongitudeEast, 'E', 'W')}`,
+        'moon-longitude': number(moon.place.eclipticLongitude, 6, '°')
       };
       for (const node of document.querySelectorAll('[data-epoch]')) {
         const value = values[node.dataset.epoch];

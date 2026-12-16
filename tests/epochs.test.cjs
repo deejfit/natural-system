@@ -39,9 +39,21 @@ assert.ok(astronomy.includes(epochs.ephemerides.primary.sha256));
 assert.ok(astronomy.includes(epochs.ephemerides.secondary.sha256['sepl_18.se1']));
 assert.ok(astronomy.includes(epochs.ephemerides.secondary.sha256['semo_18.se1']));
 
+const place = epochs.moon0.place;
+const latitude = place.zenithLatitude.toFixed(6);
+const longitude = place.zenithLongitudeEast.toFixed(6);
+assert.ok(astronomy.includes(latitude));
+assert.ok(astronomy.includes(longitude));
+assert.ok(astronomy.includes(place.eclipticLongitude.toFixed(6)));
+assert.ok(read('docs/SPEC.md').includes(latitude));
+assert.ok(read('docs/SPEC.md').includes(longitude));
+
 for (const file of ['docs/Reinventing-Time-EN.md', 'website/paper/index.html']) {
   const text = read(file);
   assert.ok(text.includes('2026-03-20T14:45:57.449Z'), file);
+  assert.ok(text.includes('2026-03-19T01:23:28.727Z'), file);
+  assert.ok(text.includes(latitude), file);
+  assert.ok(text.includes(longitude), file);
   assert.equal(text.includes('2026-03-20T14:46:00Z'), false, file);
 }
 
@@ -51,6 +63,8 @@ for (const file of ['website/foundations/index.html', 'website/nl/foundations/in
   assert.equal(text.includes('2026-03-20T14:45'), false, file);
   assert.equal(text.includes('2026-03-19T01:23'), false, file);
   assert.equal(text.includes('140.367'), false, file);
+  assert.equal(text.includes('160.397'), false, file);
+  assert.equal(text.includes('0.993910'), false, file);
 }
 
 assert.ok(read('website/index.html').includes('href="/foundations/"'));

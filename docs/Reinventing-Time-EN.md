@@ -103,7 +103,7 @@ I chose March 2026 as the origin of Earth Universal, with the shared reference i
 
 I cared about that connection. The origins of time and geographic position within NS belong together. When you’re designing a system from scratch, its parts can grow out of the same idea.
 
-I had already worked out an initial way to number the individual cycles. I chose the March 2026 equinox for Orbit 0 and the nearest new moon for Moon 0. The Earth Universal origin is also in March 2026. The complete notation for combining the independent cycle counts remains an open design question.
+I had already worked out an initial way to number the individual cycles. I chose the March 2026 equinox for Orbit 0. Moon 0 is the nearest new moon, at `2026-03-19T01:23:28.727Z`. At that moment the Moon is at the zenith over `0.993910° N, 160.397025° E`. The Earth Universal origin is also in March 2026. The complete notation for combining the independent cycle counts remains an open design question.
 
 That’s how the project grew. A choice that made sense at one stage later became part of something bigger. I could then revisit how those pieces fit together.
 

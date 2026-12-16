@@ -33,7 +33,7 @@ These earlier decisions stay accepted. This record does not reopen them.
 - A cycle position is written `TTT,PPP`. A cycle contains 1,000 Ticks. A Tick contains 1,000 Pulses.
 - Earth Local follows apparent solar time. Solar midnight is `000`. Solar noon is `500`.
 - Earth Universal uses the fixed March 2026 origin, `2026-03-20T14:45:57.449000Z`. This is a precision correction of that same equinox, previously published as `2026-03-20T14:46:00.000000Z`. It is not a new origin. A 2027 Universal origin is superseded and is not used.
-- Moon Universal follows the angle between the Moon and the Sun. New moon is `000`, first quarter `250`, full moon `500`, and last quarter `750`. Moon 0 is the nearest new moon, `2026-03-19T01:23:28.727000Z`.
+- Moon Universal follows the angle between the Moon and the Sun. New moon is `000`, first quarter `250`, full moon `500`, and last quarter `750`. Moon 0 is the nearest new moon, `2026-03-19T01:23:28.727000Z`, with the Moon at the zenith over `0.993910° N, 160.397025° E`.
 - A solar Orbit starts at the March equinox. In the Northern Hemisphere the solar Season model is Awakening, Blooming, Release, and Rest. The Southern Hemisphere uses the opposite phase on the same circle.
 - Local is for living. Universal is for connecting. A reading keeps its cycle and its reference frame.
 - Natural System has no civil time zones. Earth Local changes continuously with longitude. Earth Universal is one shared reference. Civil-time rules stay outside the system, available only when interoperating with civil clocks.

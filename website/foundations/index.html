@@ -40,6 +40,7 @@
       <h2>Moon 0</h2>
       <p>The nearest new moon. The Moon’s apparent longitude catches the Sun.</p>
       <time class="figure" data-epoch="moon">—</time>
+      <span class="figure" data-epoch="moon-place">—</span>
     </article>
   </section>
   <figure class="timeline">
@@ -59,7 +60,7 @@
   </figure>
   <section class="account">
     <p>Sun Orbit 0 and Earth Turn 0 are the moment the apparent geocentric Sun crosses the equinox of date from south to north. The reference meridian is the longitude where that Sun stands at the lower culmination. In the browser, the meridian is the longitude that makes Earth Universal read <strong>000</strong>. Local time at the opposite meridian is noon. Local and Universal differ only by longitude.</p>
-    <p>Moon 0 is not that instant. It is the new moon closer to the equinox than the February and April new moons. From there, Moon Universal follows the apparent angle from the Sun to the Moon: new moon <strong>000</strong>, first quarter <strong>250</strong>, full moon <strong>500</strong>, last quarter <strong>750</strong>.</p>
+    <p>Moon 0 is not that instant. It is the new moon closer to the equinox than the February and April new moons. At that moment the Moon is at the zenith over <span data-epoch="moon-place">—</span>. From there, Moon Universal follows the apparent angle from the Sun to the Moon: new moon <strong>000</strong>, first quarter <strong>250</strong>, full moon <strong>500</strong>, last quarter <strong>750</strong>.</p>
     <p>The homepage Moon control draws that cycle. It does not compute a lunar theory. The numbers on this page are the verified instants.</p>
   </section>
   <section class="details">
@@ -70,6 +71,7 @@
 λ_moon − λ_sun = 0, increasing
 meridian = ((12h − GAST + α_sun) mod 24h) × 15° east</pre>
       <p>GAST is Greenwich apparent sidereal time at UT1. α is the apparent right ascension of the Sun. The browser meridian is the longitude at which its own series reads 000 at the adopted instant: <span data-epoch="meridian">—</span>. The ephemeris meridian at that instant is <span data-epoch="ephemeris-meridian">—</span>. The browser meridian lies <span data-epoch="meridian-difference">—</span> to the east. That offset keeps Earth Universal exactly 000 in the series.</p>
+      <p>At Moon 0 the Moon and the Sun share apparent ecliptic longitude <span data-epoch="moon-longitude">—</span>. The Moon is then overhead at <span data-epoch="moon-place">—</span>.</p>
     </details>
     <details>
       <summary>Frames and time scales</summary>

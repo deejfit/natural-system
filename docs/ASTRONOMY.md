@@ -104,6 +104,8 @@ Sun-orbit fraction `000` is the difference of apparent longitude from the longit
 
 Between new moons, Moon Universal is the apparent geocentric elongation of the Moon from the Sun, on the same 1,000-Tick circle. It is `000` at Moon 0. One second before the adopted new moon the DE440 elongation is negative. One second after, it is positive.
 
+At `2026-03-19T01:23:28.727000Z` the apparent Moon is at the zenith over 0.993910° N, 160.397025° E. That is the geocentric overhead point: latitude is the apparent declination, and east longitude is the apparent right ascension minus Greenwich apparent sidereal time. The Moon and the Sun share apparent ecliptic longitude 358.451385°. The Moon stands 1.754496° north of the ecliptic. Swiss Ephemeris agrees with DE440 on this place to 0.00031 arcseconds.
+
 The homepage Moon control remains an illustration. This verification adds no lunar series to the browser. Moon Orbit and the 18.6-year nodal cycle are out of scope.
 
 The new moons solved in the first half of 2026, and their separation from the equinox, are:

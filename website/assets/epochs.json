@@ -30,6 +30,16 @@
       "TT": 2461118.558772118,
       "TDB": 2461118.5587721365
     },
+    "place": {
+      "zenithLatitude": 0.9939096541021978,
+      "zenithLongitudeEast": 160.3970248746502,
+      "eclipticLongitude": 358.4513850711898,
+      "moonEclipticLatitude": 1.754496406814727,
+      "swissZenithLatitude": 0.9939096736908725,
+      "swissZenithLongitudeEast": 160.39702484377813,
+      "swissEclipticLongitude": 358.45138498556565,
+      "differenceArcseconds": 0.0003082469447690528
+    },
     "elongationOneSecondBefore": -0.00015015644925142624,
     "elongationOneSecondAfter": 0.00015008540117378288,
     "neighborsUtc": [

@@ -4,7 +4,7 @@ Natural System is an independent, nonprofit project developing an open standard 
 
 **Local for living. Universal for connecting.**
 
-Sun Orbit 0 and Earth Turn 0 are the March 2026 equinox, `2026-03-20T14:45:57.449000Z`. Moon 0 is the nearest new moon, `2026-03-19T01:23:28.727000Z`. The derivation, the reference meridian, and the ephemerides are in the [astronomical foundations](docs/ASTRONOMY.md).
+Sun Orbit 0 and Earth Turn 0 are the March 2026 equinox, `2026-03-20T14:45:57.449000Z`. Moon 0 is the nearest new moon, `2026-03-19T01:23:28.727000Z`, when the Moon is at the zenith over `0.993910° N, 160.397025° E`. The derivation, the reference meridian, and the ephemerides are in the [astronomical foundations](docs/ASTRONOMY.md).
 
 | | |
 |---|---|
