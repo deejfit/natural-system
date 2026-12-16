@@ -61,6 +61,25 @@ A cycle has 1,000 Ticks. A Tick has 1,000 Pulses. A reading such as `490,137` me
 
 The calendar has no week, no weekday, and no calendar classification of working days and rest days. That abolition is definitive. Birth Signature, Living Signature, and Potential Signature are accepted names. Their implementation is open research, as are Rhythm, Personal Seasons, and Resonance. That research is outside the draft specification.
 
+## One planet, zero time zones
+
+Civil timekeeping adds political boundaries, daylight saving, abbreviations, and governmental rules on top of one rotation. The theoretical picture of 24 hourly zones, one per 15° of longitude, is not how those clocks work. Natural System does not carry that machinery.
+
+**Universal** names one moment for the whole Earth. **Local** is apparent solar time at a longitude. It changes continuously as the longitude changes. There is no daylight-saving switch in either reading, and no border where the number jumps.
+
+Coordinating with someone still means knowing where they are, and whether that moment falls in a usable part of their day. Natural System removes civil time-zone rules from its own clock. It does not remove geography, and it does not replace civil time in systems that still use it. A conventional clock shown beside a Natural System reading can still depend on those rules.
+
+These counts are from the IANA Time Zone Database, release 2026f (27 October 2026), and they are not interchangeable. The [draft specification](docs/SPEC.md) records the method.
+
+| Count | What it is |
+|---|---|
+| 24 | Theoretical hourly zones. Not a count of clocks in use. |
+| 39 | Distinct UTC offsets of the geographic regions across 2026. A single hour has 36 or 37. |
+| 312 | Geographic regions in `zone1970.tab` whose civil time has agreed since 1970. |
+| 598 | Database names in the default dataset: 345 zones and 253 aliases. Not 598 offsets. |
+
+Abbreviations are a smaller set again. In 2026, CST, IST, PST, and CDT each mapped to more than one offset.
+
 ## Natural System on macOS
 
 The menu bar puts solar time, Earth Local, and Earth Universal beside the regular system clock.

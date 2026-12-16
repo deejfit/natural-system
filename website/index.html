@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a1017">
-<meta name="description" content="Explore Earth, Moon, Sun and Season through Natural System, an independent open standard in development.">
+<meta name="description" content="Explore Earth, Moon, Sun and Season through Natural System. One shared Universal time, local solar time, and no civil time zones.">
 <link rel="canonical" href="https://naturalsystem.org/">
 <link rel="alternate" hreflang="en" href="https://naturalsystem.org/">
 <link rel="alternate" hreflang="nl" href="https://natuurlijkestelsel.nl/">
@@ -172,6 +172,63 @@ footer .brand { color: var(--text); }
   .live-panel { padding-block:11px; }
   .live-clock { border-radius:12px; margin-bottom:11px; }
 }
+
+.zones { border-top: 1px solid var(--rule); padding-block: clamp(54px, 8vw, 108px); }
+.zones h2 { max-width: 12em; font-size: clamp(2.45rem, 5.5vw, 4.7rem); line-height: .98; letter-spacing: -.05em; }
+.zones h2 em { color: #b8d5ff; font-style: italic; }
+.zone-lede { max-width: 38rem; margin-top: 20px; color: var(--text); font-size: 1.08rem; }
+.zones > p { max-width: 42rem; }
+.zones > p + p { margin-top: 12px; }
+.zone-stage { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.4vw, 22px); margin-top: clamp(28px, 4vw, 46px); }
+.zone-card { min-width: 0; padding: clamp(16px, 2vw, 24px); border: 1px solid var(--rule); border-radius: clamp(15px, 2.8vw, 28px); background: linear-gradient(165deg, #162233, #101820 58%, #0e161f); }
+.zone-card h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.55rem, 2.4vw, 2.15rem); letter-spacing: -.04em; line-height: 1; }
+.zone-card-note { margin-top: 6px; font-size: .82rem; }
+.globe { position: relative; width: min(100%, 320px); margin: 18px auto 0; aspect-ratio: 1; touch-action: pan-y; cursor: grab; }
+.globe.dragging { cursor: grabbing; }
+.globe svg { display: block; width: 100%; height: 100%; }
+.solar-globe { border-radius: 50%; background: radial-gradient(circle at 32% 28%, #ffffff1f, transparent 34%), radial-gradient(circle at 50% 50%, transparent 56%, #05080ef0 80%), conic-gradient(from 180deg, #071018 0%, #10243c 16%, #7eaddf 38%, #f4f8ff 50%, #7eaddf 62%, #10243c 84%, #071018 100%); box-shadow: inset 0 0 28px #09111bcc, 0 0 42px #4e9ef226; }
+.solar-globe::before { content: ""; position: absolute; inset: 23% 7%; border: 1px solid #ffffff2a; border-radius: 50%; transform: rotate(-21deg) scaleY(.4); pointer-events: none; }
+.globe svg, .orbit-arm, .solar-core, .solar-globe::before { pointer-events: none; }
+.orbit-arm { --turn: 0; position: absolute; left: 50%; top: 11%; width: 0; height: 39%; transform-origin: bottom center; transform: translateX(-50%) rotate(calc(var(--turn) * .36deg)); }
+.solar-arm { width: 1px; background: linear-gradient(#f4f8ff, #f4f8ff00); }
+.orbit-dot { position: absolute; top: 0; left: 0; width: 13px; height: 13px; border-radius: 50%; background: #f4f8ff; box-shadow: 0 0 0 5px #ffffff22, 0 0 16px #c5dfff; transform: translate(-50%, -50%); }
+.solar-core { position: absolute; left: 50%; top: 50%; z-index: 1; width: 34%; aspect-ratio: 1; display: grid; place-items: center; align-content: center; text-align: center; border-radius: 50%; background: #0b121ce0; transform: translate(-50%, -50%); }
+.solar-core span { color: var(--muted); font: .62rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.solar-core strong { color: var(--accent); font: clamp(1.15rem, 2.4vw, 1.7rem)/1 var(--mono); letter-spacing: -.06em; }
+.zone-card-natural { border-color: #c5dfff40; }
+.zone-readout { margin-top: 12px; text-align: center; color: var(--accent); font: clamp(1.2rem, 2.5vw, 1.7rem)/1.1 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.readout-label { display: block; margin-bottom: 2px; color: var(--muted); font: .68rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.zone-readout em { color: var(--muted); font-style: normal; font-size: .72em; }
+.civil-note { min-height: 1.45em; margin-top: 8px; color: var(--accent); font-size: .84rem; }
+.civil-slice { opacity: .78; }
+.civil-slice.is-active { opacity: 1; filter: brightness(1.45); }
+.zone-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 28px 0 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--rule); border-radius: 17px; background: var(--rule); }
+.zone-counts li { min-width: 0; padding: 14px 14px 16px; background: #101820; }
+.zone-counts .num { display: block; color: var(--accent); font: clamp(1.7rem, 3vw, 2.5rem)/1 var(--mono); letter-spacing: -.06em; }
+.zone-counts p { margin-top: 6px; font-size: .78rem; }
+.zone-table-wrap { margin-top: 36px; overflow-x: auto; }
+.zone-table { width: 100%; border-collapse: collapse; }
+.zone-table caption { margin-bottom: 8px; text-align: left; color: var(--text); font-family: var(--display); font-size: clamp(1.7rem, 3vw, 2.35rem); letter-spacing: -.04em; }
+.zone-table th { padding: 8px 18px 8px 0; border-bottom: 1px solid var(--rule); color: var(--accent); font: .72rem/1.4 var(--mono); letter-spacing: .12em; text-align: left; text-transform: uppercase; }
+.zone-table td { padding: 12px 18px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.zone-table td:first-child { width: 46%; color: var(--muted); }
+.zone-sub { margin: 36px 0 0; font-family: var(--display); font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 400; letter-spacing: -.04em; }
+.zone-benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin: 14px 0 0; padding: 0; list-style: none; }
+.zone-benefits li { color: var(--muted); }
+.zone-benefits strong { color: var(--text); font-weight: 650; }
+.zone-honest { max-width: 42rem; margin-top: 26px; padding-left: 14px; border-left: 2px solid var(--accent); }
+.zone-close { margin-top: 32px; color: var(--text); font-family: var(--display); font-size: clamp(1.85rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -.045em; }
+.zone-source { max-width: 46rem; margin-top: 14px; font-size: .75rem; }
+.zone-source a { color: var(--accent); }
+.zone-source code { font: .92em var(--mono); color: var(--text); }
+@media (max-width: 760px) {
+  .zone-stage, .zone-benefits { grid-template-columns: 1fr; }
+  .zone-counts { grid-template-columns: 1fr 1fr; }
+  .zones { padding-block: 36px 46px; }
+  .zone-table td:first-child { width: auto; }
+}
+@media (max-width: 520px) { .zone-counts { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .civil-slice { transition: none; } }
 </style>
 <script src="/assets/analytics-config.js"></script>
 <script src="/assets/analytics.js"></script>
@@ -179,7 +236,7 @@ footer .brand { color: var(--text); }
 <body id="top">
 <header class="wrap">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Natural System</a>
-  <nav aria-label="On this page"><a href="#earth">Earth</a><a href="#moon">Moon</a><a href="#sun">Sun &amp; Season</a><a href="#standard">Open standard</a><a href="/nl/" lang="nl" hreflang="nl">NL</a></nav>
+  <nav aria-label="On this page"><a href="#earth">Earth</a><a href="#zones">Zones</a><a href="#moon">Moon</a><a href="#sun">Sun &amp; Season</a><a href="#standard">Open standard</a><a href="/nl/" lang="nl" hreflang="nl">NL</a></nav>
 </header>
 <main class="wrap">
 <section class="live-clock" aria-label="Natural System live time">
@@ -221,7 +278,7 @@ footer .brand { color: var(--text); }
     <div class="copy">
       <span class="kicker">Earth · Turn</span>
       <h1 id="earth-title">Time in<br><em>motion.</em></h1>
-      <p>Drag the Earth or its orbit marker. Earth Local follows your position. Earth Universal stays fixed at the shared moment.</p>
+      <p>Drag the Earth or its orbit marker. Earth Local follows your position. Earth Universal stays fixed at the shared moment. There is no time zone in between.</p>
       <div class="readout">
         <div><span>Demo Local</span><output id="earth-local" for="earth-slider">500</output></div>
         <div><span>Demo Universal</span><span class="number">500</span></div>
@@ -238,6 +295,103 @@ footer .brand { color: var(--text); }
       <span class="scene-label" aria-hidden="true">01 / EARTH</span>
       <figcaption class="panel-label">One shared instant <span id="earth-status">Solar noon</span></figcaption>
     </figure>
+  </section>
+  <section class="zones" id="zones" aria-labelledby="zones-title">
+    <span class="kicker">One planet · Zero time zones</span>
+    <h2 id="zones-title">The Earth has no time zones. <em>Why should we?</em></h2>
+    <p class="zone-lede">Hundreds of time zone identifiers. Dozens of UTC offsets. One rotating planet.</p>
+    <p>The Earth rotates continuously. It does not divide itself into political time zones. Civil time adds those layers afterwards: boundaries, daylight saving, abbreviations, and governmental rules that change. A theoretical model of 24 hourly zones, one for each 15° of longitude, is not how those clocks work.</p>
+    <div class="zone-stage">
+      <article class="zone-card">
+        <h3>Civil time</h3>
+        <p class="zone-card-note">Boundaries, abbreviations, and offsets.</p>
+        <div class="globe zone-globe civil-globe" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs>
+              <clipPath id="civil-clip"><circle cx="100" cy="100" r="78"/></clipPath>
+              <pattern id="dst-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#e7c27a" stroke-width="1.4" stroke-opacity=".55"/>
+              </pattern>
+            </defs>
+            <g clip-path="url(#civil-clip)">
+              <path class="civil-slice is-active" data-from="0" data-to="120" data-code="PST" data-offset="UTC−8" fill="#1b3148" d="M100 100 L100.00 22.00 A78 78 0 0 1 153.39 43.14 Z"/>
+              <path class="civil-slice" data-from="120" data-to="230" data-code="CST" data-offset="UTC−6" fill="#24384a" d="M100 100 L153.39 43.14 A78 78 0 0 1 177.38 90.22 Z"/>
+              <path class="civil-slice" data-from="230" data-to="300" data-code="IST" data-offset="UTC+5:30" data-note="A 30-minute offset, not a whole hour." fill="#1a4048" d="M100 100 L177.38 90.22 A78 78 0 0 1 174.18 124.10 Z"/>
+              <path class="civil-slice" data-from="300" data-to="330" data-code="NPT" data-offset="UTC+5:45" data-note="A 45-minute offset. The theoretical hour does not fit." fill="#4a3b24" d="M100 100 L174.18 124.10 A78 78 0 0 1 168.35 137.58 Z"/>
+              <path class="civil-slice" data-from="330" data-to="560" data-code="CST" data-offset="UTC+8" data-note="Same abbreviation, different offset." fill="#173454" d="M100 100 L168.35 137.58 A78 78 0 0 1 71.29 172.52 Z"/>
+              <path class="civil-slice" data-from="560" data-to="760" data-code="CET" data-offset="UTC+1" fill="#2a3144" d="M100 100 L71.29 172.52 A78 78 0 0 1 22.15 95.10 Z"/>
+              <path class="civil-slice" data-from="760" data-to="900" data-code="EDT" data-offset="UTC−4" data-note="Daylight saving is a civil rule, not a motion of the Sun." fill="#3d3424" d="M100 100 L22.15 95.10 A78 78 0 0 1 54.15 36.90 Z"/>
+              <path class="civil-hatch" fill="url(#dst-hatch)" d="M100 100 L22.15 95.10 A78 78 0 0 1 54.15 36.90 Z"/>
+              <path class="civil-slice" data-from="900" data-to="1000" data-code="+14" data-offset="UTC+14" data-note="The span of civil offsets is wider than 24 hours." fill="#1c2838" d="M100 100 L54.15 36.90 A78 78 0 0 1 100.00 22.00 Z"/>
+            </g>
+            <circle cx="100" cy="100" r="78" fill="none" stroke="#a8c4ff40"/>
+            <polyline points="97.1,107.4 89.8,119.5 90.3,134.7 76.8,144.3 82.8,161.6 63.9,169.1" fill="none" stroke="#d5e8ff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+            <g font-family="ui-monospace, SFMono-Regular, monospace" fill="#f4f8ff" text-anchor="middle" stroke="#0b121c" stroke-width="2.5" paint-order="stroke">
+              <text x="118" y="52" font-size="9">PST</text><text x="118" y="62" font-size="7">−8</text>
+              <text x="143" y="76" font-size="9">CST</text><text x="143" y="86" font-size="7">−6</text>
+              <text x="148" y="108" font-size="8">+5:30</text>
+              <text x="158" y="132" font-size="7">+5:45</text>
+              <text x="116" y="142" font-size="9">CST</text><text x="116" y="152" font-size="7">+8</text>
+              <text x="60" y="122" font-size="9">CET</text><text x="60" y="132" font-size="7">+1</text>
+              <text x="58" y="78" font-size="8">DST</text>
+              <text x="85" y="52" font-size="8">+14</text>
+            </g>
+          </svg>
+          <span class="orbit-arm" id="civil-marker"><span class="orbit-dot"></span></span>
+        </div>
+        <p class="zone-readout"><span class="readout-label">Illustration</span> <strong id="civil-code">PST</strong> <em id="civil-offset">UTC−8</em></p>
+      </article>
+      <article class="zone-card zone-card-natural">
+        <h3>Natural System</h3>
+        <p class="zone-card-note">One rotation. Two perspectives.</p>
+        <div class="globe zone-globe solar-globe" aria-hidden="true">
+          <span class="orbit-arm solar-arm" id="zone-marker"><span class="orbit-dot"></span></span>
+          <span class="solar-core"><span>Universal</span><strong>500</strong></span>
+        </div>
+        <p class="zone-readout"><span class="readout-label">Local</span> <output id="zone-local" for="zone-slider">500</output></p>
+      </article>
+    </div>
+    <div class="control zone-control">
+      <label for="zone-slider">Move around the planet</label>
+      <div class="control-row"><input id="zone-slider" type="range" min="0" max="1000" value="0" step="1" data-aria="Local {local}. Illustration {code} {offset}" aria-valuetext="Local 500. Illustration PST UTC−8"></div>
+      <div class="control-hint"><span>Same instant</span><span>Universal stays 500</span></div>
+    </div>
+    <p class="civil-note" id="civil-note" role="status"></p>
+    <p>The bands illustrate civil divisions with real abbreviations and offsets. They are not a map. Drag either globe, this control, or the Earth above. Local changes with every step. The civil label holds, then jumps. Universal stays on the same instant.</p>
+    <ul class="zone-counts">
+      <li><span class="num">24</span><p>Theoretical hourly zones, one per 15° of longitude. Not the number of clocks in use.</p></li>
+      <li><span class="num">39</span><p>UTC offsets among geographic zones across 2026. At most 37 at the same hour.</p></li>
+      <li><span class="num">312</span><p>Geographic regions in zone1970.tab whose civil time has agreed since 1970.</p></li>
+      <li><span class="num">598</span><p>Database names in the default 2026f dataset. 345 zones and 253 aliases.</p></li>
+    </ul>
+    <div class="zone-table-wrap">
+      <table class="zone-table">
+        <caption>Civil timekeeping and Natural System</caption>
+        <thead>
+          <tr><th scope="col">Civil timekeeping</th><th scope="col">Natural System</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Political time zones</td><td>Continuous geographical positioning</td></tr>
+          <tr><td>Multiple UTC offsets</td><td>One Universal reference</td></tr>
+          <tr><td>Daylight saving adjustments</td><td>Natural solar progression</td></tr>
+          <tr><td>Ambiguous abbreviations</td><td>Explicit Local or Universal perspective</td></tr>
+          <tr><td>Changing governmental rules</td><td>Astronomically defined references</td></tr>
+          <tr><td>Artificial geographical boundaries</td><td>Continuous planetary rotation</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="zone-sub">What this can simplify</h3>
+    <ul class="zone-benefits">
+      <li><strong>International collaboration.</strong> A Universal timestamp names the same moment for everyone on Earth.</li>
+      <li><strong>Scheduling across places.</strong> The shared time does not depend on which civil zone a calendar has stored.</li>
+      <li><strong>Global events.</strong> One start, and a Local position for each longitude.</li>
+      <li><strong>Travel and orientation.</strong> Local time changes as longitude changes, including in the space between borders.</li>
+      <li><strong>Software.</strong> An implementation needs the solar model and a longitude, not a table of governmental clock rules. A civil clock shown beside it can still need that table.</li>
+      <li><strong>Living with the local Sun.</strong> Daylight saving does not move Local or Universal.</li>
+    </ul>
+    <p class="zone-honest">Natural System does not remove the need to know where someone is, or whether a moment falls in a part of their day when they are available. It removes conventional time-zone rules from the system itself. Interoperability with civil timekeeping can still require those rules, including the IANA database.</p>
+    <p class="zone-source">Regions, names, and offsets counted from the <a href="https://www.iana.org/time-zones">IANA Time Zone Database</a>, release 2026f (27 October 2026). Offsets are hourly samples of the 312 <code>zone1970.tab</code> regions across 2026: 39 in the year, and 36 or 37 at a single hour. The 598 names are the default dataset, 345 zones and 253 links, excluding the optional backzone file. Abbreviations are a separate, smaller set. In 2026, CST, IST, PST, and CDT each mapped to more than one offset.</p>
+    <p class="zone-close">Local for living. Universal for connecting.</p>
   </section>
   <section class="chapter" id="moon" aria-labelledby="moon-title">
     <div class="copy">
@@ -1039,6 +1193,7 @@ footer .brand { color: var(--text); }
       const noon=value%1000===0, midnight=value===500;
       byId('earth-status').textContent=noon?'Solar noon':midnight?'Solar midnight':value<500?'Noon → Midnight':'Midnight → Noon';
       sliders.earth.setAttribute('aria-valuetext','Earth Local '+local);
+      syncZones(value);
     }
     if(key==='moon'){
       byId('moon-tick').value=tick(value);
@@ -1112,6 +1267,65 @@ footer .brand { color: var(--text); }
     });
     update(key,values[key]);
   }
+  function syncZones(value){
+    const marker=byId('zone-marker'), civil=byId('civil-marker'), localOut=byId('zone-local');
+    if(!marker||!localOut)return;
+    const turn=((value%1000)+1000)%1000;
+    const localText=String((turn+500)%1000).padStart(3,'0');
+    if(localOut.textContent!==localText)localOut.textContent=localText;
+    marker.style.setProperty('--turn',value);
+    if(civil)civil.style.setProperty('--turn',value);
+    const zoneSlider=byId('zone-slider');
+    if(zoneSlider&&document.activeElement!==zoneSlider&&zoneSlider.value!==String(value))zoneSlider.value=value;
+    let active=null;
+    for(const slice of document.querySelectorAll('.civil-slice')){
+      const on=turn>=Number(slice.dataset.from)&&turn<Number(slice.dataset.to);
+      slice.classList.toggle('is-active',on);
+      if(on)active=slice;
+    }
+    if(!active)return;
+    const code=byId('civil-code'), offset=byId('civil-offset'), note=byId('civil-note');
+    if(code&&code.textContent!==active.dataset.code)code.textContent=active.dataset.code;
+    if(offset&&offset.textContent!==active.dataset.offset)offset.textContent=active.dataset.offset;
+    const noteText=active.dataset.note||'';
+    if(note&&note.textContent!==noteText)note.textContent=noteText;
+    if(zoneSlider){
+      const template=zoneSlider.dataset.aria||'Local {local}. {code} {offset}';
+      zoneSlider.setAttribute('aria-valuetext',template.replace('{local}',localText).replace('{code}',active.dataset.code).replace('{offset}',active.dataset.offset));
+    }
+  }
+  function bindZoneGlobe(globe){
+    let pointer=null;
+    const seek=event=>{
+      const bounds=globe.getBoundingClientRect();
+      const dx=event.clientX-(bounds.left+bounds.width/2), dy=event.clientY-(bounds.top+bounds.height/2);
+      let deg=Math.atan2(dx,-dy)*180/Math.PI;
+      if(deg<0)deg+=360;
+      const next=Math.round(deg/360*1000)%1000;
+      sliders.earth.value=next;
+      update('earth',next);
+    };
+    globe.addEventListener('pointerdown',event=>{
+      if(!event.isPrimary||event.button!==0)return;
+      stop();
+      settling=null;
+      pointer=event.pointerId;
+      try{globe.setPointerCapture(event.pointerId);}catch(error){}
+      globe.classList.add('dragging');
+      seek(event);
+    });
+    globe.addEventListener('pointermove',event=>{if(pointer===event.pointerId)seek(event);});
+    const end=event=>{if(pointer!==event.pointerId)return;pointer=null;globe.classList.remove('dragging');};
+    globe.addEventListener('pointerup',end);
+    globe.addEventListener('pointercancel',end);
+  }
+  for(const globe of document.querySelectorAll('.zone-globe'))bindZoneGlobe(globe);
+  byId('zone-slider')?.addEventListener('input',()=>{
+    stop();
+    settling=null;
+    sliders.earth.value=byId('zone-slider').value;
+    update('earth',Number(byId('zone-slider').value));
+  });
   for(const button of document.querySelectorAll('[data-play]')){
     button.addEventListener('click',()=>{
       const key=button.dataset.play, wasPlaying=playing===key;

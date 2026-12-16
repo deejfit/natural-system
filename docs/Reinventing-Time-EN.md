@@ -83,6 +83,18 @@ I kept asking questions here too. A position within a cycle comes around again. 
 
 I wanted the Local or Universal selection to carry over when you switch from Earth to Moon or Sun. The proposed astronomical approach uses Earth’s centre as the Universal reference for Moon and Sun and the observer’s location as the Local reference. The details still need to be specified more precisely.
 
+## The Earth has no time zones
+
+Once Local and Universal were in place, I could see what they replaced.
+
+The Earth turns. It does not mark hours off with borders. Civil time does that afterwards. There is a theoretical picture of 24 hourly zones, one for every 15° of longitude. The clocks people actually live by are a different collection: regions, offsets, abbreviations, daylight-saving dates, and rules that governments change.
+
+I checked the public source that software uses, the IANA Time Zone Database, release 2026f. The categories are worth keeping apart. That release lists 312 geographic regions whose civil timestamps have agreed since 1970. The default dataset has 598 names once aliases are included. Across 2026 those regions use 39 different offsets from UTC, and a single hour uses 36 or 37 of them. Abbreviations are fewer. Some, including CST, IST, and PST, are used for more than one offset.
+
+Natural System does not add its own version of that list. Earth Universal is one reading for a moment, wherever you stand. Earth Local follows the apparent Sun at a longitude, and it moves as the longitude moves. There is no daylight-saving switch in the reading, and no border where the number jumps.
+
+I still need to know where another person is if I want to meet them in a part of the day that works for both of us. Universal does not guess that. It also does not abolish civil time in the rest of the world. When the prototype shows a conventional clock, that clock can still depend on the civil rules. Inside Natural System, those rules are not the clock.
+
 ## A shared starting point
 
 Universal raised a simple question. Where does the system begin?

@@ -16,6 +16,7 @@ The [draft specification](SPEC.md) remains the description of the Earth, Moon, a
 | Topic | Standing |
 |---|---|
 | Abolition of the week | Accepted decision. Definitive. |
+| No civil time zones | Accepted decision. |
 | Design principles | Accepted decision. |
 | Rhythm | Accepted direction. Implementation unresolved. |
 | Personal Seasons | Research concept. Experimental. |
@@ -35,6 +36,7 @@ These earlier decisions stay accepted. This record does not reopen them.
 - Moon Universal follows the angle between the Moon and the Sun. New moon is `000`, first quarter `250`, full moon `500`, and last quarter `750`.
 - A solar Orbit starts at the March equinox. In the Northern Hemisphere the solar Season model is Awakening, Blooming, Release, and Rest. The Southern Hemisphere uses the opposite phase on the same circle.
 - Local is for living. Universal is for connecting. A reading keeps its cycle and its reference frame.
+- Natural System has no civil time zones. Earth Local changes continuously with longitude. Earth Universal is one shared reference. Civil-time rules stay outside the system, available only when interoperating with civil clocks.
 
 Solar Season in the specification is a reading of the year. Personal Seasons, below, are a separate research concept. Shared words do not merge the two.
 
@@ -76,6 +78,18 @@ The design paper describes setting weeks aside in order to look at Earth, the Mo
 - Describe natural phenomena before assigning meaning.
 - Do not force natural phenomena into an arbitrary numerical scale.
 - Distinguish astronomical calculations, symbolic interpretations, and empirically validated observations.
+
+### No civil time zones
+
+**Accepted decision.**
+
+Natural System does not include political time zones, daylight-saving adjustments, time-zone abbreviations, or governmental changes to civil clocks.
+
+Earth Local follows apparent solar time at a longitude and changes continuously as that longitude changes. Earth Universal is one shared reference for the same moment. Neither reading jumps at a political boundary.
+
+People coordinating still need a location, and a sense of whether a moment falls in a usable part of someone’s day. The system does not supply availability. It also does not replace civil time where law and custom still use it. Converting a Natural System reading to a civil timestamp may require an external source such as the IANA Time Zone Database. That source is not part of Natural System, and its rules are not a unit of this system.
+
+The draft specification records the counts that keep geographic regions, UTC offsets, abbreviations, and database names distinct. Those counts describe civil time.
 
 ### Personal Signature terminology
 

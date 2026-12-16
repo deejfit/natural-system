@@ -32,6 +32,31 @@ Use a nonnegative modulo. The civil comparison on the site uses the visitor’s 
 
 Earth Universal uses the fixed **March 2026 origin**, `2026-03-20T14:46:00.000Z`. At that instant it reads `000,000`. The apparent solar model places the reference meridian at approximately `140.356581° E`, where apparent solar midnight occurs at the origin. Implementations must use this same fixed instant and solar model, rather than independently predicting a different equinox instant. The Season count also starts in March 2026. A 2027 Universal origin is superseded and must not be used.
 
+## Civil time
+
+Natural System does not define time zones, UTC offsets, daylight-saving transitions, or time-zone abbreviations. Earth Local and Earth Universal stay on the astronomical model above. A civil timestamp is a different system.
+
+Converting a Natural System reading to legal time is interoperability. It may use the IANA Time Zone Database, including historical rules and rules that governments later change. An implementation of Natural System does not need that database. An implementation that also displays a civil clock does.
+
+Knowing someone’s location, and whether a moment falls in a usable part of their day, is still required when people coordinate. Universal does not infer availability.
+
+The theoretical model of 24 hourly zones, one per 15° of longitude, does not describe civil time in use. No region in `zone1970.tab` uses UTC−12:00 during 2026. The offsets observed that year run from UTC−11:00 to UTC+14:00 and include offsets of 30 and 45 minutes.
+
+The counts below are from IANA Time Zone Database release 2026f, released 2026-10-27. Names are from the default dataset, excluding the optional `backzone` file. Offsets and abbreviations are hourly samples through calendar year 2026 of the regions named in `zone1970.tab`.
+
+| Count | What it counts | What it does not count |
+|---|---|---|
+| 24 | Theoretical hourly zones of 15° | Clocks, offsets, or database entries |
+| 39 | Distinct UTC offsets used by the 312 geographic regions at some hour of 2026 | Offsets in use together. Hourly samples show 36 or 37 at once |
+| 312 | Rows in `zone1970.tab`: geographic regions whose civil timestamps have agreed since 1970. The default dataset has the same 312 geographic Zone entries | UTC offsets. Also not the coarser present-day grouping |
+| 91 | Rows in `zonenow.tab`: sets of clocks the release predicts will agree from then on | Regions whose clocks differed between 1970 and the release |
+| 418 | Rows in `zone.tab`, the older table, with one row per region per country | Distinct offsets, or distinct regions since 1970 |
+| 598 | Names in the default dataset: 345 Zone entries and 253 Link aliases | 598 different offsets. The Zone entries are the 312 geographic regions, 28 `Etc/` fixed offsets, `Factory`, and the four POSIX legacy names `EST5EDT`, `CST6CDT`, `MST7MDT`, and `PST8PDT` |
+| 47 | Alphabetic abbreviations observed as `tzname` during 2026 | Unique identifiers. CST mapped to UTC−06:00, UTC−05:00, and UTC+08:00. IST mapped to UTC+01:00, UTC+02:00, and UTC+05:30. PST mapped to UTC−08:00 and UTC+08:00. CDT mapped to UTC−05:00 and UTC−04:00 |
+| 107 | Geographic regions with a daylight-saving offset at least once in 2026 | A feature of Natural System |
+
+Implementations must not invent Natural System time zones to stand in for these offsets, and must not treat a civil abbreviation as a longitude.
+
 ## Moon Universal
 
 The position follows the directed difference in apparent ecliptic longitude between Moon and Sun. On the 1,000-Tick scale:

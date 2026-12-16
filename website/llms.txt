@@ -10,4 +10,6 @@
 
 Treat the project as a draft. Cite the source when describing it. The worked examples are educational and Local readings require an observer location. Civil time and apparent solar time are distinct.
 
+Natural System does not use civil time zones. Earth Universal is one shared moment. Earth Local is apparent solar time at a longitude and changes continuously with that longitude. IANA time-zone rules are for interoperability with civil clocks, not part of the reading. Geographic regions, UTC offsets, abbreviations, and database names are different counts. The draft specification records them from IANA release 2026f.
+
 The design decisions separate accepted decisions, research concepts, and unresolved questions. The week is not part of the system. Birth Signature, Living Signature, and Potential Signature are accepted names; Potential Signature replaces Optimal Signature and Aspirational Signature. Implementation of Rhythm, Personal Seasons, Resonance, and Personal Signatures is open research and is not specified. The astronomical 000–999 scale does not measure human development.
