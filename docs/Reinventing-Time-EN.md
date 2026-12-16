@@ -143,17 +143,17 @@ I’ve deliberately saved a few things for later, including directions. I want t
 
 Those questions can stay open while the first version becomes something people can use.
 
-## Reinventing Time
+## I Reinvented Time
 
-When I thought about sharing Natural System publicly, the title *David Jupijn Reinvented Time* came to me. It felt right. It captures the freedom I felt when I started.
+I thought it sounded funny. A little ridiculous, deliberately clickbaity, and hopefully intriguing enough to make people curious.
 
-For me, that freedom means getting to explore how I want to live and what tools fit the way I live. That goes for my work and my daily rhythm. With Natural System, it takes a concrete form on my screen.
+Did I actually reinvent time? No. Nature was doing perfectly fine before I came along.
 
-There’s still work to do. I want to define the calculations and notation more fully, keep developing the app, and see what works when other people use it. Clear names and principles give us room to learn from that experience.
+What I am doing is exploring a different way of describing our position within nature, questioning conventions we have come to accept, and building tools that allow us to live according to our own rhythm.
 
-The next time I look at Earth Local, I’ll see a position in Earth’s daily motion relative to the Sun. Someone somewhere else will see a different Local position. Universal lets us point to that same moment together.
+Natural System is the result of that exploration. It’s an open standard, an ongoing experiment, and an invitation to think differently.
 
-That’s what I want to build and share.
+Where it ultimately leads, I don’t know yet. That’s part of the fun.
 
 **David Jupijn**  
 [naturalsystem.org](https://naturalsystem.org)
